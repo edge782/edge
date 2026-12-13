@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#070d18">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="EDGE Capital">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>EDGE Capital Planner</title>
+<style>
+:root{--text:#eef3fb;--muted:#8da0ba;--line:rgba(255,255,255,.09);--green:#22d3a0;--red:#ff6b85;--gold:#f5c451;--gold2:#e39d12}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:radial-gradient(800px 420px at 90% -8%,rgba(245,196,81,.16),transparent 62%),radial-gradient(640px 480px at -8% 108%,rgba(34,211,160,.12),transparent 60%),#070d18;color:var(--text);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+.app{max-width:560px;margin:0 auto;height:100vh;height:100dvh;display:flex;flex-direction:column;gap:10px;padding:max(10px,env(safe-area-inset-top)) 12px max(10px,env(safe-area-inset-bottom))}
+@media(max-height:620px){body{overflow:auto}.app{height:auto;min-height:100dvh}.panel{overflow:visible!important}}
+@media(min-width:600px){.app{padding-top:20px;padding-bottom:20px}}
+@media(max-height:720px){.app{gap:8px}.sub{display:none}.hero{padding:10px 12px}.big{font-size:27px}.prog{margin-top:8px}.stats{margin-top:8px}.panel{padding:12px}.preview strong{font-size:19px}.cta{height:44px;margin-top:10px}}
+
+.top{display:flex;align-items:center;gap:10px;flex:none}
+.logo{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-weight:900;color:#2a1c00;background:linear-gradient(135deg,#ffe08a,var(--gold2));box-shadow:0 6px 18px rgba(245,196,81,.3)}
+.ttl{flex:1;min-width:0}.brand{font-weight:850;letter-spacing:1.4px;font-size:15px}.sub{color:var(--muted);font-size:11px}
+.pill{border:1px solid rgba(34,211,160,.35);color:#6ff0c8;background:rgba(34,211,160,.1);padding:4px 9px;border-radius:99px;font-size:10px;font-weight:800;letter-spacing:.6px}
+
+.hero{flex:none;border-radius:20px;padding:14px;border:1px solid rgba(245,196,81,.28);background:linear-gradient(145deg,rgba(245,196,81,.15),rgba(34,211,160,.05) 55%,rgba(255,255,255,.02));box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.hero-main{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.lbl{color:var(--muted);font-size:11px;letter-spacing:.4px;text-transform:uppercase}
+.big{font-size:34px;font-weight:850;line-height:1.1;letter-spacing:-.5px;margin-top:2px;background:linear-gradient(180deg,#fff,#f4d98f);-webkit-background-clip:text;background-clip:text;color:transparent;overflow-wrap:anywhere}
+.pnlbox{text-align:right;flex:none}.pnlbox strong{display:block;font-size:19px;line-height:1.2}.pnlbox small{color:var(--muted);font-size:10.5px}
+.green{color:var(--green)}.red{color:var(--red)}
+.prog{margin-top:12px}.proghead{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}.proghead b{color:var(--text)}
+.bar{height:8px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin-top:6px}.bar>i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--green),var(--gold));transition:width .5s ease}
+.stats{display:grid;grid-template-columns:1.45fr 1fr 1fr .8fr;gap:7px;margin-top:12px}
+.stat{background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:12px;padding:7px 8px;min-width:0}
+.stat small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.3px;white-space:nowrap}.stat b{display:block;font-size:14px;margin-top:2px;overflow-wrap:anywhere}
+
+.tabs{flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:15px}
+.tab{background:transparent;color:var(--muted);padding:10px 6px;border-radius:11px;font-size:13px;font-weight:750;display:flex;align-items:center;justify-content:center;gap:6px;transition:.15s}
+.tab.active{background:linear-gradient(135deg,#ffd979,var(--gold2));color:#2a1c00;box-shadow:0 6px 16px rgba(245,196,81,.25)}
+.badge{min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:rgba(255,255,255,.14);color:var(--text);font-size:11px;display:inline-grid;place-items:center}
+.tab.active .badge{background:rgba(42,28,0,.2);color:#2a1c00}
+
+.panels{flex:1;min-height:0;display:flex}
+.panel{display:none;flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;padding:14px;border:1px solid var(--line);border-radius:20px;background:rgba(16,26,43,.78);backdrop-filter:blur(10px)}
+.panel.active{display:block}
+h2{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--gold);margin:0 0 12px}
+
+label{display:block;color:var(--muted);font-size:11px;margin:0 0 5px;letter-spacing:.2px}
+input,select{width:100%;height:42px;background:rgba(5,10,20,.65);border:1px solid rgba(255,255,255,.11);border-radius:11px;color:var(--text);padding:0 11px;font:inherit;font-size:16px;outline:none;transition:border-color .15s,box-shadow .15s}
+select{font-size:15px;-webkit-appearance:none;appearance:none;padding-right:26px;background-color:rgba(5,10,20,.65);background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' fill='none' stroke='%238da0ba' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>");background-repeat:no-repeat;background-position:right 10px center;background-size:10px}
+select:disabled{opacity:.4}
+input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,196,81,.15)}
+input::placeholder{color:#5d7089}
+input[type=number]{-moz-appearance:textfield}input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.f{min-width:0}.row{display:grid;gap:10px;margin-bottom:10px}.r2{grid-template-columns:1fr 1fr}.r3{grid-template-columns:1.1fr 1.1fr .9fr}
+
+button{font:inherit;border:0;border-radius:11px;padding:10px 14px;font-weight:750;cursor:pointer;font-size:13px;color:var(--text)}
+button:active{transform:scale(.97)}
+.primary{background:var(--green);color:#06251d}.secondary{background:rgba(255,255,255,.09)}.danger{background:rgba(255,100,124,.14);color:#ff9aaa}.tiny{padding:8px 11px;font-size:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.cta{width:100%;height:48px;margin-top:12px;background:linear-gradient(135deg,#2be0ae,#14b88a);color:#032a1f;font-size:15px;font-weight:850;border-radius:14px;box-shadow:0 8px 24px rgba(34,211,160,.25);letter-spacing:.3px}
+
+.preview{margin-top:2px;padding:10px 12px;border-radius:14px;background:rgba(245,196,81,.06);border:1px dashed rgba(245,196,81,.3)}
+.preview small.k{display:block;color:var(--muted);font-size:10.5px;text-transform:uppercase;letter-spacing:.4px}
+.preview strong{display:block;font-size:22px;color:var(--gold);line-height:1.2;margin:2px 0 3px}
+#riskPreview{display:block;color:var(--muted);font-size:11px;line-height:1.5}
+
+.help{margin-top:12px;font-size:11px;color:var(--muted);line-height:1.55}.help summary{cursor:pointer;color:var(--gold);font-weight:750;font-size:12px;padding:4px 0}
+.note{font-size:11px;color:var(--muted);line-height:1.55;margin:10px 0 0}.note b{color:var(--text)}
+.footer{text-align:center;color:#71839a;font-size:11px;padding:14px 0 2px}
+
+.trade{border:1px solid var(--line);background:rgba(255,255,255,.035);border-radius:14px;padding:11px;margin:0 0 10px}
+.tradehead{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}.tradeNo{font-weight:850}
+.status{font-size:10.5px;border-radius:99px;padding:4px 9px;background:rgba(255,255,255,.1);color:var(--muted);font-weight:700}.status.win{background:rgba(34,211,160,.15);color:#66e6bd}.status.loss{background:rgba(255,107,133,.15);color:#ff9aaa}.status.be{background:rgba(245,196,81,.15);color:#ffdb7b}
+.tradegrid{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px}.tradegrid label{font-size:10px;margin-bottom:2px;text-transform:uppercase}.tradegrid strong{font-size:15px}
+.tradefoot{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:9px;color:var(--muted);font-size:12px}
+.empty{text-align:center;color:var(--muted);padding:34px 8px}
+
+.modal{position:fixed;inset:0;background:rgba(2,6,14,.7);display:flex;align-items:flex-end;justify-content:center;z-index:30}.modal[hidden]{display:none}
+.sheet{width:100%;max-width:560px;background:#0f1a2c;border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.sheethead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.sheethead b{font-size:16px}
+textarea{width:100%;height:160px;margin-top:10px;background:rgba(5,10,20,.7);border:1px solid rgba(255,255,255,.11);border-radius:11px;color:var(--text);padding:10px;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;resize:none;outline:none}
+.toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translate(-50%,-16px);background:#10372f;border:1px solid rgba(34,211,160,.5);color:#8bf5d3;padding:10px 16px;border-radius:99px;font-weight:750;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:40;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+html,body{overscroll-behavior:none}body{touch-action:manipulation}
+.seg{display:flex;gap:4px;padding:3px;background:rgba(255,255,255,.06);border-radius:11px;margin:6px 0 8px}.seg button{flex:1;background:transparent;color:var(--muted);padding:8px;font-size:12px}.seg button.on{background:rgba(245,196,81,.18);color:var(--gold)}
+#restoreBox{height:170px}
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="top">
+  <div class="logo">E</div>
+  <div class="ttl"><div class="brand">EDGE CAPITAL</div><div class="sub">Gold trade journal · Capital planner</div></div>
+  <span class="pill">OFFLINE</span>
+ </header>
+
+ <section class="hero">
+  <div class="hero-main">
+   <div><div class="lbl">Current Capital</div><div class="big" id="current">₹300</div></div>
+   <div class="pnlbox"><div class="lbl">Net P/L</div><strong id="pnl">₹0</strong><small id="feeSmall">Fees paid: ₹0</small></div>
+  </div>
+  <div class="prog"><div class="proghead"><span>Progress to target</span><b id="progressText">0%</b></div><div class="bar"><i id="progress"></i></div></div>
+  <div class="stats">
+   <div class="stat"><small>Target left</small><b id="remaining">₹9,700</b></div>
+   <div class="stat"><small>Trades</small><b id="totalTrades">0</b></div>
+   <div class="stat"><small>Win / Loss</small><b id="wl">0 / 0</b></div>
+   <div class="stat"><small>BE</small><b id="beCount">0</b></div>
+  </div>
+ </section>
+
+ <nav class="tabs">
+  <button class="tab active" data-tab="Trade">＋ Trade</button>
+  <button class="tab" data-tab="Log">Log <span class="badge" id="tabLogCount">0</span></button>
+  <button class="tab" data-tab="Settings">⚙ Settings</button>
+ </nav>
+
+ <main class="panels">
+  <section class="panel active" id="panelTrade">
+   <h2>Add Trade Result</h2>
+   <div class="row r2">
+    <div class="f"><label>SL Points</label><input id="slPoints" type="number" inputmode="decimal" min=".0001" step="any" placeholder="e.g. 5"></div>
+    <div class="f"><label>Lots · manual</label><input id="manualLots" type="number" inputmode="numeric" min="1" step="1" placeholder="khali = auto"></div>
+   </div>
+   <div class="row r3">
+    <div class="f"><label>Result</label><select id="result"><option value="SL">SL</option><option value="TARGET">Target</option><option value="BE">BE</option></select></div>
+    <div class="f"><label>Manual P/L (USD)</label><input id="manualAmt" type="number" inputmode="decimal" min="0" step="any" placeholder="optional"></div>
+    <div class="f"><label>Side</label><select id="manualSide"><option value="P">Profit</option><option value="L">Loss</option></select></div>
+   </div>
+   <div class="preview"><small class="k">Lots for this trade</small><strong id="lotPreview">—</strong><small id="riskPreview">Enter SL points (ya manual lots) to calculate.</small></div>
+   <button class="cta" id="addTrade">＋ Add Trade</button>
+   <details class="help"><summary>Kaise kaam karta hai?</summary>
+    SL: loss actual whole-lot size se nikalta hai. Target: profit = actual risk × selected R:R. BE: P/L change nahi. Manual lots daalne par wahi lots use honge (SL points sirf risk/target ke liye chahiye; Manual P/L ho to SL points zaroori nahi). Agar calculated lot size zero ho to trade add nahi hoga. Manual P/L: USD amount daalne par Result ignore hoga, aur fee us P/L ke upar bhi kategi (net = manual P/L − fee). 0 daalne par break-even + sirf fee.
+   </details>
+  </section>
+
+  <section class="panel" id="panelLog">
+   <h2>Trade-by-Trade Log</h2>
+   <div class="actions" style="margin:0 0 12px"><button class="secondary tiny" id="export">Export CSV</button><button class="danger tiny" id="clearTrades">Clear History</button></div>
+   <div id="tradeList"><div class="empty">Abhi koi trade add nahi hua hai.</div></div>
+  </section>
+
+  <section class="panel" id="panelSettings">
+   <h2>Capital &amp; Plan Settings</h2>
+   <div class="row r2">
+    <div class="f"><label>Starting Capital (₹)</label><input id="startCapital" type="number" inputmode="decimal" min="1" value="300"></div>
+    <div class="f"><label>Target Capital (₹)</label><input id="targetCapital" type="number" inputmode="decimal" min="1" value="10000"></div>
+    <div class="f"><label>Risk per trade</label><select id="risk"><option value="1">Safe · 1%</option><option value="2" selected>Balanced · 2%</option><option value="5">Aggressive · 5%</option><option value="10">Very Aggressive · 10%</option><option value="15">Extreme · 15%</option><option value="20">Maximum · 20%</option></select></div>
+    <div class="f"><label>Risk : Reward</label><select id="rr"><option value="2">1 : 2</option><option value="3" selected>1 : 3</option><option value="4">1 : 4</option></select></div>
+    <div class="f"><label>USD / INR rate</label><input id="fx" type="number" inputmode="decimal" min="1" step=".01" value="92.64"></div>
+    <div class="f"><label>Lot contract (PAXG/lot)</label><input id="contract" type="number" inputmode="decimal" min=".000001" step=".000001" value="0.001"></div>
+    <div class="f"><label>Fee / lot / side (USD)</label><input id="feePerLot" type="number" inputmode="decimal" min="0" step="any" value="0.0004363"></div>
+   </div>
+   <div class="actions"><button class="primary" id="apply">Apply Settings</button><button class="danger" id="reset">Reset App</button></div>
+   <p class="note">Lot estimate tumhare SL points aur assumed contract size se hota hai. Trade se pehle exchange pe PAXGUSDT ka exact contract / point value verify kar lo.</p>
+   <p class="note">Fee (Delta jaisi): fee per lot per side × lots. Example: 50 lots × $0.0004363 = $0.02181 per side. Entry + exit dono pe lagti hai, har trade pe capital se kategi (BE pe bhi). Price daalne ki zarurat nahi — ye per-lot fee PAXG ~$3700 ke hisaab se hai (0.001 × price × 0.01% × 1.18). Gold ka price bahut badle tabhi isse update karna.</p>
+   <p class="note">Starting Capital = trade shuru hone se <b>pehle</b> ka Delta balance (entry fee katne se pehle). Entry fee ke baad wala balance daaloge to entry fee do baar kategi.</p>
+   <h2 style="margin-top:20px">Backup &amp; App</h2>
+   <div class="actions" style="margin-top:0"><button class="secondary" id="backupBtn">💾 Backup</button><button class="secondary" id="restoreBtn">♻ Restore</button><button class="primary" id="installBtn" hidden>📲 Install App</button></div>
+   <p class="note">Phone badalne, app hatane ya browser data clear karne se pehle Backup copy karke kahin save kar lo (WhatsApp / Notes).</p>
+   <div class="footer">Data sirf is browser / device me save rehta hai. Backup ke liye Export CSV karte raho.</div>
+  </section>
+ </main>
+</div>
+<div class="modal" id="exportModal" hidden>
+ <div class="sheet">
+  <div class="sheethead"><b id="exportTitle">Export Data (CSV)</b><button class="secondary tiny" id="closeExport">✕</button></div>
+  <div class="seg" id="exportSeg"><button class="on" data-mode="csv">CSV (sheet)</button><button data-mode="json">Backup (JSON)</button></div>
+  <p class="note" style="margin:0" id="exportHint"></p>
+  <textarea id="csvBox" readonly></textarea>
+  <div class="actions"><button class="primary" id="copyCsv">📋 Copy</button><button class="secondary" id="dlCsv">⬇ Download</button><button class="secondary" id="shareCsv">↗ Share</button></div>
+ </div>
+</div>
+<div class="modal" id="restoreModal" hidden>
+ <div class="sheet">
+  <div class="sheethead"><b>Restore Backup</b><button class="secondary tiny" id="closeRestore">✕</button></div>
+  <p class="note" style="margin:0">Pehle liya hua Backup (JSON) yahan paste karo. Abhi ka data us backup se replace ho jayega.</p>
+  <textarea id="restoreBox" placeholder="Backup JSON yahan paste karo"></textarea>
+  <div class="actions"><button class="secondary" id="pasteRestore">📥 Paste</button><button class="primary" id="doRestore">♻ Restore</button></div>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+let trades=[];
+const fmt=n=>'₹'+Number(n).toLocaleString('en-IN',{maximumFractionDigits:2});
+const num=id=>Number($(id).value);
+function settings(){return {start:num('startCapital'),target:num('targetCapital'),risk:num('risk')/100,rr:num('rr'),fx:num('fx'),contract:num('contract'),feePerLot:num('feePerLot')};}
+const feeUsdFor=lots=>{const f=settings().feePerLot;if(!(f>0))return 0;return 2*lots*f;};
+const dual=n=>{const fx=settings().fx;return fmt(n)+(fx>0?' ('+(n<0?'-':'')+'$'+Math.abs(n/fx).toFixed(3)+')':'');};
+const usd=x=>(Math.floor(x*1e5+1e-7)/1e5).toFixed(5);
+function manualValue(){const raw=$('manualAmt').value.trim();if(raw==='')return null;const v=Number(raw);if(!isFinite(v))return null;if(v===0)return 0;return v<0?v:($('manualSide').value==='L'?-v:v);}
+function currentCapital(){return trades.reduce((v,t)=>v+t.pnl,settings().start);}
+function manualLots(){const raw=$('manualLots').value.trim();if(raw==='')return null;const v=Number(raw);if(!isFinite(v)||v<1)return 0;return Math.floor(v);}
+function estimate(){
+ const s=settings(),sl=num('slPoints'),cap=currentCapital(),man=manualValue(),ml=manualLots(),slOk=sl>0;
+ if(!(s.fx>0&&s.contract>0&&cap>0)){ $('lotPreview').textContent='—';$('riskPreview').textContent='Valid capital, USD/INR aur contract size check karein.';return null;}
+ if(ml===0){ $('lotPreview').textContent='—';$('riskPreview').textContent='Manual lots kam se kam 1 hone chahiye.';return null;}
+ const riskBudget=cap*s.risk;
+ let lots,rawLots=null;
+ if(ml!==null){lots=ml;}
+ else{
+  if(!slOk){ $('lotPreview').textContent='—';$('riskPreview').textContent='Enter valid SL points (auto lots ke liye) ya manual lots daalo.';return null;}
+  // Assumption: SL points are USD price points per 1 PAXG.
+  rawLots=(riskBudget/s.fx)/(sl*s.contract);
+  lots=Math.floor(rawLots+1e-10);
+ }
+ const actualRisk=slOk?lots*sl*s.contract*s.fx:0;
+ $('lotPreview').textContent=lots.toLocaleString('en-IN')+' lots'+(ml!==null?' (manual)':'');
+ const feeUsd=feeUsdFor(lots),fee=feeUsd*s.fx,sg=n=>(n>=0?'+':'')+dual(n);
+ let msg;
+ if(lots<1)msg='Minimum 1 lot exceeds your risk budget. Skip this trade.';
+ else if(man!==null)msg=`Manual P/L ${sg(man*s.fx)} · Fee ${fmt(fee)} (${usd(feeUsd)} USD) · Net ${sg(man*s.fx-fee)}`;
+ else if(slOk)msg=`Budget risk ${dual(riskBudget)} · Actual estimated risk ${dual(actualRisk)} · Target profit ${dual(actualRisk*s.rr)} · Fee ${fmt(fee)} (${usd(feeUsd)} USD)`+(ml!==null&&actualRisk>riskBudget?' · ⚠ Risk budget se zyada':'');
+ else msg=`Fee ${fmt(fee)} (${usd(feeUsd)} USD) · Risk/Target ke liye SL points daalo.`;
+ $('riskPreview').textContent=msg;
+ return {lots,actualRisk,rawLots,sl,rr:s.rr,fee,manualLots:ml!==null};
+}
+function render(){
+ $('tabLogCount').textContent=trades.length;
+ const s=settings(),cap=currentCapital(),pnl=cap-s.start,remaining=Math.max(0,s.target-cap),pct=s.target>s.start?Math.max(0,Math.min(100,(cap-s.start)/(s.target-s.start)*100)):0;
+ $('current').textContent=fmt(cap);$('remaining').textContent=fmt(remaining);$('pnl').textContent=(pnl>=0?'+':'')+fmt(pnl);$('pnl').className=pnl>=0?'green':'red';$('feeSmall').textContent='Fees paid: '+fmt(trades.reduce((v,t)=>v+(t.fee||0),0));
+ $('progressText').textContent=pct.toFixed(1)+'%';$('progress').style.width=pct+'%';
+ $('totalTrades').textContent=trades.length;$('wl').textContent=trades.filter(t=>t.result==='TARGET').length+' / '+trades.filter(t=>t.result==='SL').length;$('beCount').textContent=trades.filter(t=>t.result==='BE').length;
+ const list=$('tradeList');
+ if(!trades.length){list.innerHTML='<div class="empty">Abhi koi trade add nahi hua hai.</div>';return;}
+ list.innerHTML='';
+ trades.forEach((t,i)=>{
+  const el=document.createElement('div');el.className='trade';
+  const status=t.result==='SL'?'loss':t.result==='TARGET'?'win':'be';
+  const man=t.manualUsd!=null;const label=man?(t.result==='SL'?'LOSS (MANUAL)':t.result==='TARGET'?'PROFIT (MANUAL)':'BREAK EVEN (MANUAL)'):t.result==='SL'?'STOP LOSS':t.result==='TARGET'?'TARGET HIT':'BREAK EVEN';
+  el.innerHTML=`<div class="tradehead"><span class="tradeNo">Trade #${String(i+1).padStart(2,'0')}</span><span class="status ${status}">${label}</span></div>
+   <div class="tradegrid">
+    <div><label>SL Points</label><strong>${t.sl>0?t.sl:'—'}</strong></div>
+    <div><label>Lots</label><strong>${t.lots}</strong></div>
+    <div><label>Net P/L</label><strong class="${t.pnl>=0?'green':'red'}">${t.pnl>=0?'+':''}${fmt(t.pnl)}</strong></div>
+   </div>
+   <div class="note" style="margin-top:8px">Gross ${t.gross>=0?'+':''}${fmt(t.gross)}${man?` (manual ${t.manualUsd} USD)`:''} · Fee −${fmt(t.fee)} (${usd(t.feeUsd)} USD)</div>
+   <div class="tradefoot"><span>Capital after trade: <b style="color:var(--text)">${fmt(t.capAfter)}</b></span><button class="danger tiny" data-del="${i}">Delete</button></div>`;
+  list.appendChild(el);
+ });
+ list.querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click',()=>{if(confirm('Delete this trade? Serial numbers will update.')){trades.splice(Number(b.dataset.del),1);recalculate();save();}}));
+}
+function recalculate(){
+ const s=settings();let cap=s.start;
+ trades.forEach(t=>{t.capBefore=cap;t.riskBudget=cap*s.risk;t.gross=t.manualUsd!=null?t.manualUsd*s.fx:t.result==='SL'?-t.actualRisk:t.result==='TARGET'?t.actualRisk*s.rr:0;t.feeUsd=feeUsdFor(t.lots);t.fee=t.feeUsd*s.fx;t.pnl=t.gross-t.fee;cap+=t.pnl;t.capAfter=cap;});
+ render();estimate();
+}
+function snapshot(){return {settings:{startCapital:$('startCapital').value,targetCapital:$('targetCapital').value,risk:$('risk').value,rr:$('rr').value,fx:$('fx').value,contract:$('contract').value,feePerLot:$('feePerLot').value},trades};}
+function save(){localStorage.setItem('edgeCapitalPlanner',JSON.stringify(snapshot()));}
+function load(){try{const d=JSON.parse(localStorage.getItem('edgeCapitalPlanner'));if(d){Object.entries(d.settings||{}).forEach(([k,v])=>{if($(k))$(k).value=v;});trades=d.trades||[];}}catch(e){}recalculate();}
+$('slPoints').addEventListener('input',estimate);$('manualLots').addEventListener('input',estimate);
+$('result').addEventListener('change',()=>{});
+function syncManual(){$('result').disabled=manualValue()!==null;estimate();}
+$('manualAmt').addEventListener('input',syncManual);$('manualSide').addEventListener('change',syncManual);
+$('apply').addEventListener('click',()=>{if(num('startCapital')<=0||num('targetCapital')<=num('startCapital')||num('fx')<=0||num('contract')<=0||num('feePerLot')<0){alert('Please enter valid capital, target, USD/INR, contract size and fee per lot.');return;}recalculate();save();toast('Settings apply ho gayi ✓');});
+$('addTrade').addEventListener('click',()=>{
+ const e=estimate();if(!e||e.lots<1){alert('Valid SL points (ya manual lots) aur risk budget ke andar minimum 1 lot hona zaroori hai. Is trade ko skip karein.');return;}
+ const man=manualValue();const result=man!==null?(man>0?'TARGET':man<0?'SL':'BE'):$('result').value;
+ if(man===null&&result!=='BE'&&!(e.sl>0)){alert('SL / Target ke liye SL points daalo, ya Manual P/L amount daalo.');return;}
+ if(man===null&&result==='SL'&&!confirm(`Trade SL record karein? Estimated loss ${dual(e.actualRisk)} + fee ${fmt(e.fee)} hoga.`))return;
+ if(man===null&&result==='TARGET'&&!confirm(`Target hit record karein? Estimated profit ${dual(e.actualRisk*e.rr)} (${e.rr}R) − fee ${fmt(e.fee)} hoga.`))return;
+ trades.push({result,sl:e.sl>0?e.sl:0,lots:e.lots,lotsManual:e.manualLots,actualRisk:e.actualRisk,manualUsd:man,pnl:0,capBefore:0,capAfter:0});
+ recalculate();save();$('slPoints').value='';$('manualLots').value='';$('manualAmt').value='';$('manualSide').value='P';$('result').value='SL';syncManual();toast('Trade #'+String(trades.length).padStart(2,'0')+' add ho gaya ✓');
+});
+$('reset').addEventListener('click',()=>{if(!confirm('Reset all settings and trade history?'))return;localStorage.removeItem('edgeCapitalPlanner');trades=[];$('startCapital').value=300;$('targetCapital').value=10000;$('risk').value=2;$('rr').value=3;$('fx').value=92.64;$('contract').value=.001;$('feePerLot').value=0.0004363;$('slPoints').value='';$('manualLots').value='';$('manualAmt').value='';$('manualSide').value='P';syncManual();recalculate();});
+$('clearTrades').addEventListener('click',()=>{if(!confirm('Delete all trade history?'))return;trades=[];recalculate();save();});
+function buildCsv(){
+ const rows=[['Trade No','Result','SL Points','Lots','Manual P/L USD','Gross P/L INR','Fee INR','Net P/L INR','Capital After']];
+ trades.forEach((t,i)=>rows.push([i+1,t.result,t.sl>0?t.sl:'',t.lots,t.manualUsd!=null?t.manualUsd:'',t.gross.toFixed(2),t.fee.toFixed(2),t.pnl.toFixed(2),t.capAfter.toFixed(2)]));
+ return rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\n');
+}
+function buildJson(){return JSON.stringify(Object.assign({app:'edge-capital-planner',version:1,exportedAt:new Date().toISOString()},snapshot()));}
+let exportMode='csv';
+const exportFile=()=>exportMode==='json'?{name:'edge-backup.json',type:'application/json'}:{name:'edge-trade-history.csv',type:'text/csv'};
+function fillExport(){
+ const j=exportMode==='json';
+ $('csvBox').value=j?buildJson():buildCsv();
+ document.querySelectorAll('#exportSeg button').forEach(b=>b.classList.toggle('on',b.dataset.mode===exportMode));
+ $('exportTitle').textContent=j?'Backup (JSON)':'Export Data (CSV)';
+ $('exportHint').textContent=j?'Poora backup (settings + trades). Copy karke Notes / WhatsApp me save kar lo. Naye phone / app me Restore se wapas la sakte ho.':'Copy dabao aur Notes / WhatsApp / Sheets me paste kar do. Download ya Share bhi try kar sakte ho.';
+}
+function openExport(mode){exportMode=mode;fillExport();$('shareCsv').style.display=navigator.share?'':'none';$('exportModal').hidden=false;}
+$('export').addEventListener('click',()=>{if(!trades.length){toast('Abhi export karne ke liye koi trade nahi hai');return;}openExport('csv');});
+$('backupBtn').addEventListener('click',()=>openExport('json'));
+document.querySelectorAll('#exportSeg button').forEach(b=>b.addEventListener('click',()=>{exportMode=b.dataset.mode;fillExport();}));
+const closeExport=()=>{$('exportModal').hidden=true;};
+$('closeExport').addEventListener('click',closeExport);
+$('exportModal').addEventListener('click',e=>{if(e.target.id==='exportModal')closeExport();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeExport();$('restoreModal').hidden=true;}});
+$('copyCsv').addEventListener('click',async()=>{
+ const t=$('csvBox').value;let ok=false;
+ try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t);ok=true;}}catch(e){}
+ if(!ok){try{const ta=$('csvBox');ta.focus();ta.select();ta.setSelectionRange(0,t.length);ok=document.execCommand('copy');}catch(e){}}
+ toast(ok?'Copy ho gaya ✓':'Copy nahi hua — box me text select karke copy karo');
+});
+$('dlCsv').addEventListener('click',()=>{
+ const f=exportFile();
+ try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([(exportMode==='csv'?'\ufeff':'')+$('csvBox').value],{type:f.type+';charset=utf-8'}));a.download=f.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},2000);toast('Download start kiya — na mile to Copy use karo');}
+ catch(e){toast('Download nahi hua — Copy use karo');}
+});
+$('shareCsv').addEventListener('click',async()=>{
+ const txt=$('csvBox').value,f=exportFile();
+ try{const file=new File([txt],f.name,{type:f.type});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'EDGE Capital Planner'});return;}
+  await navigator.share({title:'EDGE Capital Planner',text:txt});
+ }catch(e){if(!e||e.name!=='AbortError')toast('Share nahi hua — Copy use karo');}
+});
+
+// ---- Restore ----
+const closeRestore=()=>{$('restoreModal').hidden=true;};
+$('restoreBtn').addEventListener('click',()=>{$('restoreBox').value='';$('restoreModal').hidden=false;});
+$('closeRestore').addEventListener('click',closeRestore);
+$('restoreModal').addEventListener('click',e=>{if(e.target.id==='restoreModal')closeRestore();});
+$('pasteRestore').addEventListener('click',async()=>{try{$('restoreBox').value=await navigator.clipboard.readText();}catch(e){toast('Paste nahi hua — box me long-press karke paste karo');}});
+$('doRestore').addEventListener('click',()=>{
+ let d;try{d=JSON.parse($('restoreBox').value.trim());}catch(e){toast('Ye valid backup nahi hai');return;}
+ const isN=v=>typeof v==='number'&&isFinite(v);
+ if(!d||typeof d!=='object'||!Array.isArray(d.trades)){toast('Backup me trades nahi mile');return;}
+ const ok=d.trades.every(t=>t&&['SL','TARGET','BE'].includes(t.result)&&isN(t.lots)&&t.lots>=1&&isN(t.actualRisk)&&(t.sl==null||isN(t.sl))&&(t.manualUsd==null||isN(t.manualUsd)));
+ if(!ok){toast('Backup ke trades sahi format me nahi hain');return;}
+ if(!confirm('Abhi ka data replace ho jayega. Restore karein?'))return;
+ const st=d.settings&&typeof d.settings==='object'?d.settings:{};
+ ['startCapital','targetCapital','risk','rr','fx','contract','feePerLot'].forEach(k=>{const el=$(k);if(st[k]==null||!el)return;if(el.tagName==='SELECT'&&![...el.options].some(o=>o.value===String(st[k])))return;el.value=st[k];});
+ trades=d.trades.map(t=>({result:t.result,sl:t.sl>0?t.sl:0,lots:Math.floor(t.lots),lotsManual:!!t.lotsManual,actualRisk:t.actualRisk,manualUsd:t.manualUsd==null?null:t.manualUsd,pnl:0,capBefore:0,capAfter:0}));
+ recalculate();save();closeRestore();toast('Restore ho gaya ✓ ('+trades.length+' trades)');
+});
+
+// ---- App (PWA) hooks ----
+let deferredInstall=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;$('installBtn').hidden=false;});
+$('installBtn').addEventListener('click',async()=>{if(!deferredInstall)return;deferredInstall.prompt();try{await deferredInstall.userChoice;}catch(e){}deferredInstall=null;$('installBtn').hidden=true;});
+window.addEventListener('appinstalled',()=>{$('installBtn').hidden=true;toast('App install ho gaya ✓');});
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+if(navigator.storage&&navigator.storage.persist){navigator.storage.persist().catch(()=>{});}
+
+
+function showTab(name){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id==='panel'+name));}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+let toastTimer;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),1800);}
+load();
+</script>
+</body></html>
