@@ -20,7 +20,7 @@ body{background:radial-gradient(800px 420px at 90% -8%,rgba(245,196,81,.16),tran
 .app{max-width:560px;margin:0 auto;height:100vh;height:100dvh;display:flex;flex-direction:column;gap:10px;padding:max(10px,env(safe-area-inset-top)) 12px max(10px,env(safe-area-inset-bottom))}
 @media(max-height:620px){body{overflow:auto}.app{height:auto;min-height:100dvh}.panel{overflow:visible!important}}
 @media(min-width:600px){.app{padding-top:20px;padding-bottom:20px}}
-@media(max-height:720px){.app{gap:8px}.sub{display:none}.hero{padding:10px 12px}.big{font-size:27px}.prog{margin-top:8px}.stats{margin-top:8px}.panel{padding:12px}.preview strong{font-size:19px}.cta{height:44px;margin-top:10px}}
+@media(max-height:720px){.app{gap:8px}.sub{display:none}.hero{padding:10px 12px}.big{font-size:27px}.prog{margin-top:8px}.stats{margin-top:8px}.panel{padding:12px}.preview strong{font-size:19px}.cta{height:44px;margin-top:10px}.cool{padding:6px 10px}}
 
 .top{display:flex;align-items:center;gap:10px;flex:none}
 .logo{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-weight:900;color:#2a1c00;background:linear-gradient(135deg,#ffe08a,var(--gold2));box-shadow:0 6px 18px rgba(245,196,81,.3)}
@@ -90,6 +90,37 @@ textarea{width:100%;height:160px;margin-top:10px;background:rgba(5,10,20,.7);bor
 html,body{overscroll-behavior:none}body{touch-action:manipulation}
 .seg{display:flex;gap:4px;padding:3px;background:rgba(255,255,255,.06);border-radius:11px;margin:6px 0 8px}.seg button{flex:1;background:transparent;color:var(--muted);padding:8px;font-size:12px}.seg button.on{background:rgba(245,196,81,.18);color:var(--gold)}
 #restoreBox{height:170px}
+
+/* chart */
+.chartcard{border:1px solid var(--line);background:rgba(255,255,255,.035);border-radius:14px;padding:11px 8px 8px;margin:0 0 12px}
+.charthead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:0 4px 6px}
+.charthead b{font-size:12px;letter-spacing:.3px}
+.charthead span{color:var(--muted);font-size:11px;text-align:right}
+#chart svg{display:block;width:100%;height:auto;cursor:pointer}
+.xcap{text-align:center;color:var(--muted);font-size:10.5px;letter-spacing:.3px;margin-top:1px}
+.chartempty{color:var(--muted);font-size:12px;text-align:center;padding:26px 8px}
+
+/* cooldown banner */
+.cool{flex:none;display:none;align-items:center;gap:10px;padding:9px 12px;border-radius:14px;border:1px solid rgba(255,107,133,.45);background:rgba(255,107,133,.12)}
+.cool.on{display:flex}
+.cool .ic{font-size:20px}
+.cool .tx{flex:1;min-width:0;line-height:1.3}
+.cool .tx b{display:block;color:#ff9aaa;font-size:12px;letter-spacing:.6px}
+.cool .tx small{color:var(--muted);font-size:11px}
+.cool .tm{font-weight:850;font-size:21px;color:#ff9aaa;font-variant-numeric:tabular-nums}
+
+/* popups */
+.modal.center{align-items:center;padding:20px}
+.popup{width:100%;max-width:360px;border-radius:22px;padding:24px 18px 18px;text-align:center;background:#0f1a2c;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.6);animation:pop .25s ease}
+.popup .em{font-size:48px;line-height:1}
+.popup h3{margin:10px 0 8px;font-size:19px}
+.popup p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+.popup .bigv{font-size:34px;font-weight:850;margin:10px 0 0;font-variant-numeric:tabular-nums}
+.popup.warn{border-color:rgba(255,107,133,.55)}.popup.warn h3,.popup.warn .bigv{color:#ff9aaa}
+.popup.win{border-color:rgba(245,196,81,.55)}.popup.win h3,.popup.win .bigv{color:var(--gold)}
+.popup.warn .cta{background:linear-gradient(135deg,#ff8aa0,#e0415f);color:#2a0008;box-shadow:0 8px 24px rgba(255,107,133,.25)}
+.popup.win .cta{background:linear-gradient(135deg,#ffd979,var(--gold2));color:#2a1c00;box-shadow:0 8px 24px rgba(245,196,81,.25)}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
 </style>
 </head>
 <body>
@@ -113,6 +144,12 @@ html,body{overscroll-behavior:none}body{touch-action:manipulation}
    <div class="stat"><small>BE</small><b id="beCount">0</b></div>
   </div>
  </section>
+
+ <div class="cool" id="cool" role="alert">
+  <span class="ic">⛔</span>
+  <div class="tx"><b>NO TRADE · COOLDOWN</b><small id="coolSub">Lagatar losses ke baad break</small></div>
+  <span class="tm" id="coolTime">60:00</span>
+ </div>
 
  <nav class="tabs">
   <button class="tab active" data-tab="Trade">＋ Trade</button>
@@ -141,6 +178,11 @@ html,body{overscroll-behavior:none}body{touch-action:manipulation}
 
   <section class="panel" id="panelLog">
    <h2>Trade-by-Trade Log</h2>
+   <div class="chartcard">
+    <div class="charthead"><b>Capital after trade</b><span id="chartInfo"></span></div>
+    <div id="chart"></div>
+    <div class="xcap">Trade number →</div>
+   </div>
    <div class="actions" style="margin:0 0 12px"><button class="secondary tiny" id="export">Export CSV</button><button class="danger tiny" id="clearTrades">Clear History</button></div>
    <div id="tradeList"><div class="empty">Abhi koi trade add nahi hua hai.</div></div>
   </section>
@@ -182,6 +224,15 @@ html,body{overscroll-behavior:none}body{touch-action:manipulation}
   <p class="note" style="margin:0">Pehle liya hua Backup (JSON) yahan paste karo. Abhi ka data us backup se replace ho jayega.</p>
   <textarea id="restoreBox" placeholder="Backup JSON yahan paste karo"></textarea>
   <div class="actions"><button class="secondary" id="pasteRestore">📥 Paste</button><button class="primary" id="doRestore">♻ Restore</button></div>
+ </div>
+</div>
+<div class="modal center" id="popupModal" hidden>
+ <div class="popup" id="popup" role="dialog" aria-modal="true">
+  <div class="em" id="popEm"></div>
+  <h3 id="popTitle"></h3>
+  <p id="popMsg"></p>
+  <div class="bigv" id="popBig"></div>
+  <button class="cta" id="popOk">OK</button>
  </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -227,6 +278,7 @@ function render(){
  $('current').textContent=fmt(cap);$('remaining').textContent=fmt(remaining);$('pnl').textContent=(pnl>=0?'+':'')+fmt(pnl);$('pnl').className=pnl>=0?'green':'red';$('feeSmall').textContent='Fees paid: '+fmt(trades.reduce((v,t)=>v+(t.fee||0),0));
  $('progressText').textContent=pct.toFixed(1)+'%';$('progress').style.width=pct+'%';
  $('totalTrades').textContent=trades.length;$('wl').textContent=trades.filter(t=>t.result==='TARGET').length+' / '+trades.filter(t=>t.result==='SL').length;$('beCount').textContent=trades.filter(t=>t.result==='BE').length;
+ drawChart();updateCool();
  const list=$('tradeList');
  if(!trades.length){list.innerHTML='<div class="empty">Abhi koi trade add nahi hua hai.</div>';return;}
  list.innerHTML='';
@@ -263,10 +315,12 @@ $('addTrade').addEventListener('click',()=>{
  const e=estimate();if(!e||e.lots<1){alert('Valid SL points (ya manual lots) aur risk budget ke andar minimum 1 lot hona zaroori hai. Is trade ko skip karein.');return;}
  const man=manualValue();const result=man!==null?(man>0?'TARGET':man<0?'SL':'BE'):$('result').value;
  if(man===null&&result!=='BE'&&!(e.sl>0)){alert('SL / Target ke liye SL points daalo, ya Manual P/L amount daalo.');return;}
+ const coolLeft=cooldownLeft();
+ if(coolLeft>0&&!confirm(`⛔ Cooldown chal raha hai — ${mmss(coolLeft)} baaki. ${streak('SL')} losses ke baad abhi trade nahi lena tha. Phir bhi add karna hai?`))return;
  if(man===null&&result==='SL'&&!confirm(`Trade SL record karein? Estimated loss ${dual(e.actualRisk)} + fee ${fmt(e.fee)} hoga.`))return;
  if(man===null&&result==='TARGET'&&!confirm(`Target hit record karein? Estimated profit ${dual(e.actualRisk*e.rr)} (${e.rr}R) − fee ${fmt(e.fee)} hoga.`))return;
- trades.push({result,sl:e.sl>0?e.sl:0,lots:e.lots,lotsManual:e.manualLots,actualRisk:e.actualRisk,manualUsd:man,pnl:0,capBefore:0,capAfter:0});
- recalculate();save();$('slPoints').value='';$('manualLots').value='';$('manualAmt').value='';$('manualSide').value='P';$('result').value='SL';syncManual();toast('Trade #'+String(trades.length).padStart(2,'0')+' add ho gaya ✓');
+ trades.push({result,sl:e.sl>0?e.sl:0,lots:e.lots,lotsManual:e.manualLots,actualRisk:e.actualRisk,manualUsd:man,ts:Date.now(),pnl:0,capBefore:0,capAfter:0});
+ recalculate();save();$('slPoints').value='';$('manualLots').value='';$('manualAmt').value='';$('manualSide').value='P';$('result').value='SL';syncManual();toast('Trade #'+String(trades.length).padStart(2,'0')+' add ho gaya ✓');afterTrade();
 });
 $('reset').addEventListener('click',()=>{if(!confirm('Reset all settings and trade history?'))return;localStorage.removeItem('edgeCapitalPlanner');trades=[];$('startCapital').value=300;$('targetCapital').value=10000;$('risk').value=2;$('rr').value=3;$('fx').value=92.64;$('contract').value=.001;$('feePerLot').value=0.0004363;$('slPoints').value='';$('manualLots').value='';$('manualAmt').value='';$('manualSide').value='P';syncManual();recalculate();});
 $('clearTrades').addEventListener('click',()=>{if(!confirm('Delete all trade history?'))return;trades=[];recalculate();save();});
@@ -327,9 +381,121 @@ $('doRestore').addEventListener('click',()=>{
  if(!confirm('Abhi ka data replace ho jayega. Restore karein?'))return;
  const st=d.settings&&typeof d.settings==='object'?d.settings:{};
  ['startCapital','targetCapital','risk','rr','fx','contract','feePerLot'].forEach(k=>{const el=$(k);if(st[k]==null||!el)return;if(el.tagName==='SELECT'&&![...el.options].some(o=>o.value===String(st[k])))return;el.value=st[k];});
- trades=d.trades.map(t=>({result:t.result,sl:t.sl>0?t.sl:0,lots:Math.floor(t.lots),lotsManual:!!t.lotsManual,actualRisk:t.actualRisk,manualUsd:t.manualUsd==null?null:t.manualUsd,pnl:0,capBefore:0,capAfter:0}));
+ trades=d.trades.map(t=>({result:t.result,sl:t.sl>0?t.sl:0,lots:Math.floor(t.lots),lotsManual:!!t.lotsManual,actualRisk:t.actualRisk,manualUsd:t.manualUsd==null?null:t.manualUsd,ts:Number.isFinite(t.ts)?t.ts:null,pnl:0,capBefore:0,capAfter:0}));
  recalculate();save();closeRestore();toast('Restore ho gaya ✓ ('+trades.length+' trades)');
 });
+
+// ---- Chart: capital after every trade ----
+let chartSel=null,chartMeta=null;
+function fmtShort(n,step){
+ const a=Math.abs(n),s=n<0?'-':'';
+ if(a>=1e5)return s+'₹'+(+(a/1e5).toFixed(2))+'L';
+ if(a>=1e3)return s+'₹'+(+(a/1e3).toFixed(2))+'k';
+ return s+'₹'+(step<1?a.toFixed(2):Math.round(a));
+}
+function drawChart(){
+ const box=$('chart');
+ if(!trades.length){box.innerHTML='<div class="chartempty">Trade add karte hi capital ka line graph yahan banega.</div>';$('chartInfo').textContent='';chartMeta=null;return;}
+ const s=settings(),N=trades.length;
+ const pts=[{n:0,v:s.start,r:null}].concat(trades.map((t,i)=>({n:i+1,v:t.capAfter,r:t.result})));
+ if(chartSel!=null&&chartSel>N)chartSel=null;
+ const sel=chartSel==null?N:chartSel;
+ const W=320,H=200,L=46,R=12,T=10,B=28,pw=W-L-R,ph=H-T-B;
+ const vals=pts.map(p=>p.v);let lo=Math.min(...vals),hi=Math.max(...vals);
+ if(hi-lo<1e-9){const p=Math.max(1,Math.abs(hi)*.02);lo-=p;hi+=p;}
+ const rough=(hi-lo)/4,mag=Math.pow(10,Math.floor(Math.log10(rough))),nm=rough/mag,step=(nm<=1?1:nm<=2?2:nm<=5?5:10)*mag;
+ const y0=Math.floor(lo/step+1e-9)*step,y1=Math.ceil(hi/step-1e-9)*step,span=(y1-y0)||step;
+ const X=n=>L+n/N*pw,Y=v=>T+ph-(v-y0)/span*ph;
+ const col=r=>r==='TARGET'?'#22d3a0':r==='SL'?'#ff6b85':'#f5c451';
+ let g='';
+ // grid + Y labels (left)
+ const nt=Math.round(span/step);
+ for(let k=0;k<=nt;k++){const v=y0+k*step,y=Y(v).toFixed(1);g+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="rgba(255,255,255,.07)"/><text x="${L-6}" y="${y}" dy=".34em" text-anchor="end" font-size="9.5" fill="#8da0ba">${fmtShort(v,step)}</text>`;}
+ g+=`<line x1="${L}" x2="${L}" y1="${T}" y2="${T+ph}" stroke="rgba(255,255,255,.18)"/>`;
+ // X labels (bottom) = trade numbers
+ const sx=Math.max(1,Math.ceil(N/8));
+ for(let n=0;n<=N;n++){if(n%sx===0||(n===N&&N%sx>=Math.ceil(sx/2)))g+=`<text x="${X(n).toFixed(1)}" y="${H-12}" text-anchor="middle" font-size="9.5" fill="#8da0ba">${n}</text>`;}
+ // starting-capital reference
+ const ys=Y(s.start).toFixed(1);
+ g+=`<line x1="${L}" x2="${W-R}" y1="${ys}" y2="${ys}" stroke="rgba(245,196,81,.4)" stroke-dasharray="3 3"/>`;
+ // area + line
+ const line='M'+pts.map(p=>X(p.n).toFixed(1)+','+Y(p.v).toFixed(1)).join(' L');
+ g+=`<path d="${line} L${X(N).toFixed(1)},${T+ph} L${X(0).toFixed(1)},${T+ph} Z" fill="url(#cg)"/><path d="${line}" fill="none" stroke="#f5c451" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+ // dots
+ if(N<=40)pts.forEach(p=>{const cx=X(p.n).toFixed(1),cy=Y(p.v).toFixed(1);g+=p.r?`<circle cx="${cx}" cy="${cy}" r="3" fill="${col(p.r)}" stroke="#0f1a2c" stroke-width="1"/>`:`<circle cx="${cx}" cy="${cy}" r="3" fill="#0f1a2c" stroke="#f5c451" stroke-width="1.5"/>`;});
+ // selected marker
+ const sx2=X(sel).toFixed(1),sy2=Y(pts[sel].v).toFixed(1);
+ g+=`<line x1="${sx2}" x2="${sx2}" y1="${T}" y2="${T+ph}" stroke="rgba(255,255,255,.28)" stroke-dasharray="2 3"/><circle cx="${sx2}" cy="${sy2}" r="6" fill="none" stroke="#fff" stroke-opacity=".7"/><circle cx="${sx2}" cy="${sy2}" r="3.5" fill="${sel===0?'#f5c451':col(pts[sel].r)}"/>`;
+ box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Capital after each trade, line graph"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5c451" stop-opacity=".32"/><stop offset="1" stop-color="#f5c451" stop-opacity="0"/></linearGradient></defs>${g}</svg>`;
+ chartMeta={W,L,pw,N};
+ if(sel===0)$('chartInfo').textContent='Start · '+fmt(s.start);
+ else{const t=trades[sel-1];$('chartInfo').innerHTML=`Trade #${sel} · ${fmt(t.capAfter)} <span class="${t.pnl>=0?'green':'red'}">(${t.pnl>=0?'+':''}${fmt(t.pnl)})</span>`;}
+}
+$('chart').addEventListener('click',e=>{
+ const svg=e.target.closest&&e.target.closest('svg');if(!svg||!chartMeta)return;
+ const r=svg.getBoundingClientRect(),m=chartMeta,vx=(e.clientX-r.left)/r.width*m.W;
+ chartSel=Math.max(0,Math.min(m.N,Math.round((vx-m.L)/m.pw*m.N)));drawChart();
+});
+
+// ---- Streaks: 3 losses = 1 hour cooldown, 3+ wins = motivation ----
+const COOLDOWN_MS=60*60*1000;
+const WIN_MSGS=[
+ 'Zabardast! Process follow kar rahe ho — yahi consistency capital banati hai.',
+ 'Discipline rang la raha hai. Same plan, same risk — bas yahi repeat karte raho.',
+ 'Jeet ke baad bhi lot size mat badhao. Edge ko apna kaam karne do.',
+ 'Ye luck nahi, discipline hai. Target ki taraf ek aur kadam!',
+ 'Shabaash! Overconfidence se bacho — agle trade me bhi plan ka pura rule follow karo.'
+];
+let popupKind=null,lastWinMsg=-1,coolTimer=null,wasCool=false;
+// consecutive trades of one result at the end of the log (BE breaks a streak)
+function streak(kind){let n=0;for(let i=trades.length-1;i>=0;i--){if(trades[i].result===kind)n++;else break;}return n;}
+function cooldownLeft(){
+ if(streak('SL')<3)return 0;
+ const last=trades[trades.length-1];
+ if(!last||!Number.isFinite(last.ts))return 0;
+ return Math.min(COOLDOWN_MS,Math.max(0,last.ts+COOLDOWN_MS-Date.now()));
+}
+const mmss=ms=>{const s=Math.ceil(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');};
+function updateCool(){
+ const left=cooldownLeft(),on=left>0;
+ $('cool').classList.toggle('on',on);
+ if(on){
+  const t=mmss(left);$('coolTime').textContent=t;
+  $('coolSub').textContent=streak('SL')+' losses lagatar · abhi trade mat lo';
+  if(popupKind==='warn')$('popBig').textContent=t;
+  if(!coolTimer)coolTimer=setInterval(updateCool,1000);
+ }else if(coolTimer){
+  clearInterval(coolTimer);coolTimer=null;
+  if(wasCool){if(popupKind==='warn')closePopup();toast('Cooldown khatam ✓ — plan ke saath wapas aao');}
+ }
+ wasCool=on;
+}
+document.addEventListener('visibilitychange',updateCool);
+function openPopup(kind,o){
+ popupKind=kind;$('popup').className='popup '+kind;
+ $('popEm').textContent=o.em;$('popTitle').textContent=o.title;$('popMsg').textContent=o.msg;
+ $('popBig').textContent=o.big||'';$('popBig').style.display=o.big?'':'none';
+ $('popOk').textContent=o.btn;$('popupModal').hidden=false;
+}
+function closePopup(){$('popupModal').hidden=true;popupKind=null;}
+$('popOk').addEventListener('click',closePopup);
+$('popupModal').addEventListener('click',e=>{if(e.target.id==='popupModal')closePopup();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePopup();});
+function afterTrade(){
+ chartSel=null;drawChart();
+ const last=trades[trades.length-1];if(!last)return;
+ if(last.result==='SL'){
+  const n=streak('SL'),left=cooldownLeft();
+  if(n>=3&&left>0)openPopup('warn',{em:'⛔',title:'Ruko — No Trade Zone',msg:`${n} losses lagatar ho gaye. Agle 1 ghante koi trade mat lo. Chart se door ho jao, paani piyo aur plan dobara dekho — revenge trade sabse bada dushman hai.`,big:mmss(left),btn:'Samajh gaya, break leta hoon'});
+ }else if(last.result==='TARGET'){
+  const n=streak('TARGET');
+  if(n>=3){
+   let i;do{i=Math.floor(Math.random()*WIN_MSGS.length);}while(i===lastWinMsg&&WIN_MSGS.length>1);lastWinMsg=i;
+   const s=settings(),cap=currentCapital(),rem=Math.max(0,s.target-cap);
+   openPopup('win',{em:'🔥',title:`${n} Profit lagatar!`,msg:WIN_MSGS[i]+(rem>0?` Target se ab ${fmt(rem)} door.`:' Target capital pe pahunch gaye! 🎯'),big:fmt(cap),btn:'Chalo aage badhte hain'});
+  }
+ }
+}
 
 // ---- App (PWA) hooks ----
 let deferredInstall=null;
