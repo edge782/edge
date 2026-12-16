@@ -125,23 +125,23 @@ html,body{overscroll-behavior:none}body{touch-action:manipulation}
 /* EDGE Bot */
 .bi{width:20px;height:20px;flex:none;color:var(--gold)}
 .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.botbtn{position:relative;flex:none;width:40px;height:40px;padding:0;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(245,196,81,.22),rgba(34,211,160,.16));border:1px solid rgba(245,196,81,.4);box-shadow:0 6px 18px rgba(245,196,81,.15)}
-.botbtn .bi{width:24px;height:24px}
+.botbtn{position:relative;flex:none;width:46px;height:46px;padding:0;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,rgba(245,196,81,.22),rgba(34,211,160,.16));border:1px solid rgba(245,196,81,.4);box-shadow:0 6px 18px rgba(245,196,81,.15)}
+.botbtn .bi{width:100%;height:100%;border-radius:50%}
 .botbtn .on{position:absolute;right:-3px;bottom:-3px;width:11px;height:11px;border-radius:50%;background:var(--green);border:2px solid #070d18}
 .botbtn .nb{position:absolute;top:-8px;right:-8px;min-width:21px;height:21px;padding:0 5px;border-radius:99px;background:var(--red);color:#fff;font-size:10.5px;font-weight:850;font-style:normal;display:none;place-items:center;border:2px solid #070d18}
 .botbtn.has .nb{display:grid}
 .botbtn.wig{animation:wig .7s ease}
 @keyframes wig{0%,100%{transform:none}20%{transform:rotate(-12deg) scale(1.08)}40%{transform:rotate(10deg) scale(1.08)}60%{transform:rotate(-6deg)}80%{transform:rotate(4deg)}}
-@media(max-height:720px){.botbtn{width:36px;height:36px}.botbtn .bi{width:22px;height:22px}}
+@media(max-height:720px){.botbtn{width:40px;height:40px}}
 
 .bbl{position:fixed;z-index:35;right:12px;top:calc(max(10px,env(safe-area-inset-top)) + 50px);max-width:min(310px,calc(100vw - 24px));display:flex;gap:9px;align-items:flex-start;padding:11px 10px 11px 11px;border-radius:16px 5px 16px 16px;background:#14233a;border:1px solid rgba(245,196,81,.45);box-shadow:0 14px 40px rgba(0,0,0,.55);font-size:13px;line-height:1.5;opacity:0;transform:translateY(-8px) scale(.97);pointer-events:none;transition:.25s}
 .bbl.show{opacity:1;transform:none;pointer-events:auto}
 .bbl.good{border-color:rgba(34,211,160,.55)}.bbl.bad{border-color:rgba(255,107,133,.55)}
 .bbl .bt{flex:1;min-width:0;overflow-wrap:anywhere}
 .bbl .x{background:transparent;padding:0 3px;color:var(--muted);font-size:14px;line-height:1;align-self:flex-start}
-.bav{flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:rgba(245,196,81,.14)}
-.bav .bi{width:18px;height:18px}
-.bav.big{width:40px;height:40px;border-radius:13px}.bav.big .bi{width:25px;height:25px}
+.bav{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:none}
+.bav .bi{width:100%;height:100%}
+.bav.big{width:46px;height:46px}.bav.big .bi{width:100%;height:100%}
 
 .strip{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;margin:0 0 12px;border-radius:13px;background:rgba(245,196,81,.07);border:1px solid rgba(245,196,81,.25);color:var(--text);font-size:12.5px;text-align:left;font-weight:600}
 .strip>span:first-child{min-width:0}
@@ -168,7 +168,25 @@ html,body{overscroll-behavior:none}body{touch-action:manipulation}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="botIc" viewBox="0 0 32 32"><line x1="16" y1="4.5" x2="16" y2="9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="3.4" r="2" fill="currentColor"/><rect x="5.5" y="9" width="21" height="17" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="11.5" cy="16.2" r="2.3" fill="currentColor"/><circle cx="20.5" cy="16.2" r="2.3" fill="currentColor"/><path d="M12 21.2c1.2 1.1 2.5 1.6 4 1.6s2.8-.5 4-1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="1.8" y="14" width="2.4" height="6" rx="1.2" fill="currentColor"/><rect x="27.8" y="14" width="2.4" height="6" rx="1.2" fill="currentColor"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="botIc" viewBox="0 0 64 64"><defs><linearGradient id="gBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe6f0"/><stop offset="1" stop-color="#f6a6c8"/></linearGradient><clipPath id="gClip"><circle cx="32" cy="32" r="32"/></clipPath></defs><circle cx="32" cy="32" r="32" fill="url(#gBg)"/><g clip-path="url(#gClip)">
+<path d="M12 40C9 20 19 6 32 6S55 20 52 40C51 48 53 55 57 62H7C11 55 13 48 12 40Z" fill="#2a1830"><animateTransform attributeName="transform" type="rotate" values="-1.2 32 8;1.2 32 8;-1.2 32 8" dur="4s" repeatCount="indefinite"/></path>
+<path d="M12 64C12 54 21 49 32 49S52 54 52 64Z" fill="#ff5c9a"/><path d="M26.5 49L32 56L37.5 49L36 40H28Z" fill="#f4c3a4"/>
+<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -1;0 0" dur="3s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="rotate" values="-1.5 32 48;1.5 32 48;-1.5 32 48" dur="5s" repeatCount="indefinite"/>
+<ellipse cx="32" cy="30" rx="12" ry="14" fill="#ffdcc4"/>
+<path d="M19 29C18 14 27 10 33 10C41 10 46 17 45 29C42 23 38 19.5 33 18.5C29 22 24 25.5 19 29Z" fill="#2a1830"/><path d="M25 14Q32 9.500 40 14" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="1.500" stroke-linecap="round"/>
+<ellipse cx="26.500" cy="31" rx="2.500" ry="3" fill="#3a2142"><animate attributeName="ry" values="3;3;.3;3" keyTimes="0;.92;.96;1" dur="4s" repeatCount="indefinite"/></ellipse><ellipse cx="37.500" cy="31" rx="2.500" ry="3" fill="#3a2142"><animate attributeName="ry" values="3;3;.3;3" keyTimes="0;.92;.96;1" dur="4s" repeatCount="indefinite"/></ellipse>
+<circle cx="27.400" cy="29.900" r=".9" fill="#fff"><animate attributeName="r" values=".9;.9;0;.9" keyTimes="0;.92;.96;1" dur="4s" repeatCount="indefinite"/></circle><circle cx="38.400" cy="29.900" r=".9" fill="#fff"><animate attributeName="r" values=".9;.9;0;.9" keyTimes="0;.92;.96;1" dur="4s" repeatCount="indefinite"/></circle>
+<path d="M23.400 29.200Q26.500 26.800 29.800 28.900M34.200 28.900Q37.500 26.800 40.600 29.200" fill="none" stroke="#2a1830" stroke-width="1.200" stroke-linecap="round"/>
+<circle cx="22.800" cy="36.500" r="2.300" fill="#ff7fa8" opacity=".4"/><circle cx="41.200" cy="36.500" r="2.300" fill="#ff7fa8" opacity=".4"/>
+<path d="M31.400 35.200Q32 36.200 32.700 35.400" fill="none" stroke="#d99a82" stroke-width=".7" stroke-linecap="round"/>
+<path d="M28.800 39.400Q32 42.300 35.200 39.400" fill="none" stroke="#e0457b" stroke-width="1.300" stroke-linecap="round"><animate attributeName="d" dur="5s" repeatCount="indefinite" values="M28.800 39.400Q32 42.300 35.200 39.400;M28.200 39.200Q32 43.600 35.800 39.200;M28.800 39.400Q32 42.300 35.200 39.400"/></path>
+<path d="M13.500 36C12 46 14 53 10.500 60H19.500C20.500 52 20.500 44 20 36Z" fill="#3a2342"><animateTransform attributeName="transform" type="rotate" values="1.500 17 36;-1.500 17 36;1.500 17 36" dur="3.400s" repeatCount="indefinite"/></path>
+<path d="M50.500 36C52 46 50 53 53.500 60H44.500C43.500 52 43.500 44 44 36Z" fill="#3a2342"><animateTransform attributeName="transform" type="rotate" values="-1.500 47 36;1.500 47 36;-1.500 47 36" dur="3.400s" repeatCount="indefinite"/></path>
+<g transform="translate(43 14)" fill="#fff"><circle cy="-2.400" r="1.900"/><circle cx="2.300" cy="-.7" r="1.900"/><circle cx="1.400" cy="2" r="1.900"/><circle cx="-1.400" cy="2" r="1.900"/><circle cx="-2.300" cy="-.7" r="1.900"/><circle r="1.500" fill="#ffc93c"/></g>
+</g></g>
+<path d="M10 9l1.200 3.300 3.300 1.200-3.300 1.200L10 18l-1.200-3.300L5.500 13.500l3.300-1.200Z" fill="#fff"><animate attributeName="opacity" values=".15;1;.15" dur="2.200s" repeatCount="indefinite"/></path>
+<g transform="translate(58 30) scale(.8)"><g><animateTransform attributeName="transform" type="translate" values="0 6;0 -10" dur="3s" repeatCount="indefinite"/><path d="M0 -1C-1 -3.200-4.400-2.400-4.400.2C-4.400 2.600-1 4.400 0 5.600C1 4.400 4.400 2.600 4.400.2C4.400-2.400 1-3.200 0-1Z" fill="#ff3d7f"><animate attributeName="opacity" values="0;1;0" dur="3s" repeatCount="indefinite"/></path></g></g>
+</g></symbol></svg>
 <div class="app">
  <header class="top">
   <div class="logo">E</div>
@@ -254,6 +272,7 @@ html,body{overscroll-behavior:none}body{touch-action:manipulation}
     <div class="f"><label>Bot aapko is naam se bulayega</label><input id="botName" type="text" maxlength="20" autocomplete="off" placeholder="Shivam"></div>
     <div class="f"><label>Bot bubble messages</label><select id="botBubbles"><option value="1">On</option><option value="0">Off</option></select></div>
    </div>
+   <div class="row r2" style="margin:10px 0 0"><div class="f"><label>Improvement tips (app khula ho tab)</label><select id="botTips"><option value="2">Har 2 min</option><option value="5">Har 5 min</option><option value="10">Har 10 min</option><option value="0">Off</option></select></div><div class="f"></div></div>
    <p class="note">Bot sirf tab bolta hai jab app khula ho (phone notification nahi bhejta). Time aapke phone ki clock se dekhta hai. Bubble Off karne par bhi 3-loss warning aur messages Bot ke chat me milte rahenge.</p>
    <h2 style="margin-top:20px">Backup &amp; App</h2>
    <div class="actions" style="margin-top:0"><button class="secondary" id="backupBtn">💾 Backup</button><button class="secondary" id="restoreBtn">♻ Restore</button><button class="primary" id="installBtn" hidden>📲 Install App</button></div>
@@ -559,7 +578,7 @@ const FEED_KEY='edgeBotFeed',PREF_KEY='edgeBotPrefs',SESS_KEY='edgeBotSession';
 const lsGet=k=>{try{return localStorage.getItem(k);}catch(e){return null;}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
 const lsJson=k=>{try{return JSON.parse(lsGet(k));}catch(e){return null;}};
-const botPrefs=Object.assign({name:'Shivam',bubbles:true},(p=>p&&typeof p==='object'&&!Array.isArray(p)?p:{})(lsJson(PREF_KEY)));
+const botPrefs=Object.assign({name:'Shivam',bubbles:true,tips:5},(p=>p&&typeof p==='object'&&!Array.isArray(p)?p:{})(lsJson(PREF_KEY)));
 let botFeed=(f=>Array.isArray(f)?f.filter(m=>m&&typeof m.x==='string'&&Number.isFinite(m.t)).slice(-40):[])(lsJson(FEED_KEY));
 let botUnread=0,bubbleTimer=null,lastNudge=Date.now();
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
@@ -680,7 +699,7 @@ function botOnTrade(last){
 }
 function botWelcome(){
  const n=nm(),g=goalAt(trades.length),cap=currentCapital();
- botSay(`Namaste ${n}! Main EDGE Bot hoon 🤖 Achhe trade par shabashi, SL par chetavani, aur 3 losses ke baad break — sab main sambhalunga. Tumhara next trade goal: ${g.goal}%${cap>0?` (≈ ${fmt(cap*g.goal/100)})`:''}. Complete hote hi ${Math.min(GOAL_MAX,g.goal+GOAL_STEP)}% ka goal dunga 🎯`,{kind:'info'});
+ botSay(`Namaste ${n}! Main EDGE Bot hoon 💖 Achhe trade par shabashi, SL par chetavani, aur 3 losses ke baad break — sab main sambhalunga. Tumhara next trade goal: ${g.goal}%${cap>0?` (≈ ${fmt(cap*g.goal/100)})`:''}. Complete hote hi ${Math.min(GOAL_MAX,g.goal+GOAL_STEP)}% ka goal dunga 🎯`,{kind:'info'});
 }
 // time-based messages: once per window per day (sleep: on every open + every 30 min while open)
 function sessionTick(first,quiet){
@@ -690,6 +709,40 @@ function sessionTick(first,quiet){
  else if(k==='sleep'&&Date.now()-lastNudge>=NUDGE_MS){lastNudge=Date.now();botSay(sleepNudge(tm),{kind:'info'});}
  updateBotUI();
 }
+// ---- hello greeting on every open + improvement tips while app is open ----
+const IMPROVE=[
+ '💡 {n}, har trade ke baad journal me 1 line likho: kyun liya, kya sahi gaya, kya galat. 30 din me tumhara apna playbook ban jayega.',
+ '💡 {n}, entry se pehle khud se poochho: "Kya ye mere plan ka setup hai?" Plan se bahar ki entry sabse mehngi galti hoti hai.',
+ '💡 {n}, risk fixed rakho — jeetne par bhi, haarne par bhi. Size badhana do-ek jeet ke baad nahi, kai consistent hafton ke baad.',
+ '💡 {n}, mann bechain ho ya thakaan lage to chart band kar do. Best trader wo hai jo kabhi-kabhi trade na lene ki himmat rakhta hai.',
+ '💡 {n}, ek hi setup me master bano. Strategy badalte rehne se edge nahi banta — repetition se banta hai.',
+ '💡 {n}, SL ko kabhi aage mat khiskao. SL pehle se socha hua decision hai, umeed nahi.',
+ '💡 {n}, weekly review karo: kis time par sabse zyada SL lage? Wo time avoid karo — yahi sabse sasta improvement hai.',
+ '💡 {n}, jeet ke turant baad ka trade sabse risky hota hai (overconfidence). Thoda ruko, paani piyo, phir agla setup dekho.',
+ '💡 {n}, aankhon ko 20 minute me 20 second ka break do aur paani piyo. Body theek to decision theek.',
+ '💡 {n}, winner ko chalne do, loser ko jaldi kato — apne R:R ka samman karo, target se pehle ghabra kar exit mat karo.',
+ '💡 {n}, high-impact news ke time naya trade mat lo — spread aur volatility dono bigad jaate hain.',
+ '💡 {n}, din ka max loss tay karo. Wo hit ho jaye to us din trading khatam — kal naya din, naya capital-risk.',
+ '💡 {n}, sirf PnL se nahi, process se score karo: "Aaj maine apne rules follow kiye?" Rule follow = achha din, PnL chahe jo ho.',
+ '💡 {n}, hafte me ek baar purane SL trades ke screenshots dekho — 10 minute me pattern mil jayega jo 10 din ka experience bachayega.',
+ '💡 {n}, khud se compare karo, dusron se nahi. Tumhara asli competitor kal ka tum ho 💪'
+];
+let lastTip=-1,tipT=null,hiddenAt=0;
+function botGreet(){const n=nm();botSay(rnd([`Hello ${n} paji! 👋 Main yahin hoon — jab tak app khula hai, tumhe behtar banane wali baatein batati rahungi ✨`,`Hello ${n} paji! 👋 Aaj bhi ek kadam aage badhte hain — plan, discipline aur patience 💖`,`Hello ${n} paji! 👋 Welcome back! Chalo aaj ka din tumhare naam karte hain 🔥`]),{kind:'good'});}
+function botTip(){
+ if(document.hidden||session()==='sleep')return;
+ const n=nm(),T=trades.length,w=trades.filter(t=>t.result==='TARGET').length,l=trades.filter(t=>t.result==='SL').length;
+ const day=new Date().toDateString(),today=trades.filter(t=>new Date(t.ts).toDateString()===day).length,dyn=[];
+ if(T===0)dyn.push(`💡 ${n}, abhi koi trade log nahi hai. Pehle apna plan likh lo: entry kya, SL kahan, target kitna — phir hi pehla trade lo.`);
+ if(T>=6){const wr=Math.round(w/T*100);dyn.push(wr<40?`📉 ${n}, ${T} trade me win rate ${wr}% hai. Entries aur selective karo — sirf wahi setup jisme confirmation aur SL dono saaf ho.`:`📈 ${n}, ${T} trade me win rate ${wr}% hai — achha chal raha hai! Par lot badhane ki jaldi nahi, consistency hi compounding banati hai.`);}
+ if(T>=6&&l>w)dyn.push(`🔍 ${n}, SL (${l}) jeet (${w}) se zyada hain. Pichhle SL trades dekho — kya entry jaldi li ya SL galat jagah tha? Wahi tumhara next improvement hai.`);
+ if(today>=5)dyn.push(`⚠️ ${n}, aaj ${today} trade ho chuke. Zyada trade = zyada fee + zyada emotion. Quality ko quantity se upar rakho.`);
+ const pool=dyn.length&&Math.random()<.5?dyn:IMPROVE;
+ let i;do{i=Math.floor(Math.random()*pool.length);}while(pool===IMPROVE&&i===lastTip&&pool.length>1);
+ if(pool===IMPROVE)lastTip=i;
+ botSay(pool[i].replaceAll('{n}',n),{kind:'info'});
+}
+function schedTips(){clearInterval(tipT);const m=+botPrefs.tips;if(m>0)tipT=setInterval(botTip,m*60000);}
 function botReset(){botFeed=[];botUnread=0;lsSet(FEED_KEY,'[]');lsSet(SESS_KEY,'');hideBubble();updateBotBadge();botWelcome();sessionTick(true,true);}
 function botInit(){
  $('botName').value=botPrefs.name;$('botBubbles').value=botPrefs.bubbles?'1':'0';
@@ -703,11 +756,15 @@ function botInit(){
  $('botClear').addEventListener('click',()=>{botFeed=[];lsSet(FEED_KEY,'[]');renderBotFeed();});
  $('botName').addEventListener('input',()=>{botPrefs.name=$('botName').value.trim().slice(0,20);savePrefs();updateBotUI();});
  $('botBubbles').addEventListener('change',()=>{botPrefs.bubbles=$('botBubbles').value==='1';savePrefs();if(!botPrefs.bubbles)hideBubble();});
+ $('botTips').value=String(botPrefs.tips);
+ $('botTips').addEventListener('change',()=>{botPrefs.tips=+$('botTips').value;savePrefs();schedTips();});
  const fresh=!botFeed.length;
  if(fresh)botWelcome();
- sessionTick(true,fresh);
+ botGreet();updateBotUI();
+ setTimeout(()=>sessionTick(true,fresh),6500);
  setInterval(()=>sessionTick(false),60000);
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)sessionTick(false);});
+ schedTips();setTimeout(botTip,90000);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){hiddenAt=Date.now();}else{if(hiddenAt&&Date.now()-hiddenAt>120000)botGreet();hiddenAt=0;sessionTick(false);}});
 }
 
 // ---- App (PWA) hooks ----

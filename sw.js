@@ -1,5 +1,5 @@
 // EDGE Capital Planner — offline cache (stale-while-revalidate)
-const CACHE='edge-capital-v2';
+const CACHE='edge-capital-v3';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png'];
 const INDEX=new URL('./index.html',self.registration.scope).href;
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()));});
