@@ -121,14 +121,60 @@ html,body{overscroll-behavior:none}body{touch-action:manipulation}
 .popup.warn .cta{background:linear-gradient(135deg,#ff8aa0,#e0415f);color:#2a0008;box-shadow:0 8px 24px rgba(255,107,133,.25)}
 .popup.win .cta{background:linear-gradient(135deg,#ffd979,var(--gold2));color:#2a1c00;box-shadow:0 8px 24px rgba(245,196,81,.25)}
 @keyframes pop{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
+
+/* EDGE Bot */
+.bi{width:20px;height:20px;flex:none;color:var(--gold)}
+.sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.botbtn{position:relative;flex:none;width:40px;height:40px;padding:0;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(245,196,81,.22),rgba(34,211,160,.16));border:1px solid rgba(245,196,81,.4);box-shadow:0 6px 18px rgba(245,196,81,.15)}
+.botbtn .bi{width:24px;height:24px}
+.botbtn .on{position:absolute;right:-3px;bottom:-3px;width:11px;height:11px;border-radius:50%;background:var(--green);border:2px solid #070d18}
+.botbtn .nb{position:absolute;top:-8px;right:-8px;min-width:21px;height:21px;padding:0 5px;border-radius:99px;background:var(--red);color:#fff;font-size:10.5px;font-weight:850;font-style:normal;display:none;place-items:center;border:2px solid #070d18}
+.botbtn.has .nb{display:grid}
+.botbtn.wig{animation:wig .7s ease}
+@keyframes wig{0%,100%{transform:none}20%{transform:rotate(-12deg) scale(1.08)}40%{transform:rotate(10deg) scale(1.08)}60%{transform:rotate(-6deg)}80%{transform:rotate(4deg)}}
+@media(max-height:720px){.botbtn{width:36px;height:36px}.botbtn .bi{width:22px;height:22px}}
+
+.bbl{position:fixed;z-index:35;right:12px;top:calc(max(10px,env(safe-area-inset-top)) + 50px);max-width:min(310px,calc(100vw - 24px));display:flex;gap:9px;align-items:flex-start;padding:11px 10px 11px 11px;border-radius:16px 5px 16px 16px;background:#14233a;border:1px solid rgba(245,196,81,.45);box-shadow:0 14px 40px rgba(0,0,0,.55);font-size:13px;line-height:1.5;opacity:0;transform:translateY(-8px) scale(.97);pointer-events:none;transition:.25s}
+.bbl.show{opacity:1;transform:none;pointer-events:auto}
+.bbl.good{border-color:rgba(34,211,160,.55)}.bbl.bad{border-color:rgba(255,107,133,.55)}
+.bbl .bt{flex:1;min-width:0;overflow-wrap:anywhere}
+.bbl .x{background:transparent;padding:0 3px;color:var(--muted);font-size:14px;line-height:1;align-self:flex-start}
+.bav{flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:rgba(245,196,81,.14)}
+.bav .bi{width:18px;height:18px}
+.bav.big{width:40px;height:40px;border-radius:13px}.bav.big .bi{width:25px;height:25px}
+
+.strip{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;margin:0 0 12px;border-radius:13px;background:rgba(245,196,81,.07);border:1px solid rgba(245,196,81,.25);color:var(--text);font-size:12.5px;text-align:left;font-weight:600}
+.strip>span:first-child{min-width:0}
+.strip b{color:var(--gold);font-size:14px}
+.sc{flex:none;font-size:11px;padding:4px 9px;border-radius:99px;font-weight:800;background:rgba(255,255,255,.08);white-space:nowrap}
+.sc.pk{background:rgba(34,211,160,.16);color:#6ff0c8}.sc.lo{background:rgba(255,107,133,.14);color:#ff9aaa}.sc.sl{background:rgba(141,160,186,.2);color:#c3d0e4}
+.sc.pre,.sc.lt{background:rgba(245,196,81,.15);color:#ffdb7b}.sc.mo{background:rgba(255,255,255,.08);color:var(--muted)}
+
+.botid{display:flex;align-items:center;gap:10px}.botid b{font-size:16px}.botid small{display:block;color:var(--green);font-size:11px}
+.botbody{max-height:min(64dvh,540px);overflow:auto;-webkit-overflow-scrolling:touch;margin:4px -4px 0;padding:0 4px}
+.bh{margin:8px 0 8px;font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--gold)}
+.bcard{border:1px solid var(--line);background:rgba(255,255,255,.035);border-radius:14px;padding:10px 12px;margin:0 0 9px;font-size:12.5px;line-height:1.55}
+.bcard h4{margin:0 0 4px;font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--gold)}
+.bcard .mut{color:var(--muted);font-size:11.5px}
+.bcard .gv{font-size:22px;font-weight:850;color:var(--gold);margin-right:4px}
+.lad{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0 6px}
+.lad i{font-style:normal;font-size:11px;font-weight:750;padding:3px 8px;border-radius:99px;background:rgba(255,255,255,.07);color:var(--muted)}
+.lad i.d{background:rgba(34,211,160,.16);color:#6ff0c8}.lad i.c{background:linear-gradient(135deg,#ffd979,var(--gold2));color:#2a1c00}
+.bmsg{display:flex;gap:9px;margin:0 0 9px}
+.bbody{min-width:0;overflow-wrap:anywhere;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:5px 14px 14px 14px;padding:8px 11px;font-size:13px;line-height:1.5}
+.bbody small{display:block;color:var(--muted);font-size:10.5px;margin-top:3px}
+.bmsg.good .bbody{border-color:rgba(34,211,160,.35)}.bmsg.bad .bbody{border-color:rgba(255,107,133,.38)}
+.popup .by{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:11px;letter-spacing:.8px;text-transform:uppercase;margin-bottom:8px}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="botIc" viewBox="0 0 32 32"><line x1="16" y1="4.5" x2="16" y2="9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="3.4" r="2" fill="currentColor"/><rect x="5.5" y="9" width="21" height="17" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="11.5" cy="16.2" r="2.3" fill="currentColor"/><circle cx="20.5" cy="16.2" r="2.3" fill="currentColor"/><path d="M12 21.2c1.2 1.1 2.5 1.6 4 1.6s2.8-.5 4-1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="1.8" y="14" width="2.4" height="6" rx="1.2" fill="currentColor"/><rect x="27.8" y="14" width="2.4" height="6" rx="1.2" fill="currentColor"/></symbol></svg>
 <div class="app">
  <header class="top">
   <div class="logo">E</div>
   <div class="ttl"><div class="brand">EDGE CAPITAL</div><div class="sub">Gold trade journal · Capital planner</div></div>
   <span class="pill">OFFLINE</span>
+  <button class="botbtn" id="botBtn" type="button" aria-label="EDGE Bot kholo"><svg class="bi"><use href="#botIc"/></svg><i class="on"></i><i class="nb" id="botNb">1</i></button>
  </header>
 
  <section class="hero">
@@ -160,6 +206,7 @@ html,body{overscroll-behavior:none}body{touch-action:manipulation}
  <main class="panels">
   <section class="panel active" id="panelTrade">
    <h2>Add Trade Result</h2>
+   <button class="strip" id="goalStrip" type="button"><span id="goalTxt">🎯 Next trade goal: <b>6%</b></span><span class="sc mo" id="sessChip">🌅 Subah</span></button>
    <div class="row r2">
     <div class="f"><label>SL Points</label><input id="slPoints" type="number" inputmode="decimal" min=".0001" step="any" placeholder="e.g. 5"></div>
     <div class="f"><label>Lots · manual</label><input id="manualLots" type="number" inputmode="numeric" min="1" step="1" placeholder="khali = auto"></div>
@@ -202,6 +249,12 @@ html,body{overscroll-behavior:none}body{touch-action:manipulation}
    <p class="note">Lot estimate tumhare SL points aur assumed contract size se hota hai. Trade se pehle exchange pe PAXGUSDT ka exact contract / point value verify kar lo.</p>
    <p class="note">Fee (Delta jaisi): fee per lot per side × lots. Example: 50 lots × $0.0004363 = $0.02181 per side. Entry + exit dono pe lagti hai, har trade pe capital se kategi (BE pe bhi). Price daalne ki zarurat nahi — ye per-lot fee PAXG ~$3700 ke hisaab se hai (0.001 × price × 0.01% × 1.18). Gold ka price bahut badle tabhi isse update karna.</p>
    <p class="note">Starting Capital = trade shuru hone se <b>pehle</b> ka Delta balance (entry fee katne se pehle). Entry fee ke baad wala balance daaloge to entry fee do baar kategi.</p>
+   <h2 style="margin-top:20px">EDGE Bot</h2>
+   <div class="row r2" style="margin-bottom:0">
+    <div class="f"><label>Bot aapko is naam se bulayega</label><input id="botName" type="text" maxlength="20" autocomplete="off" placeholder="Shivam"></div>
+    <div class="f"><label>Bot bubble messages</label><select id="botBubbles"><option value="1">On</option><option value="0">Off</option></select></div>
+   </div>
+   <p class="note">Bot sirf tab bolta hai jab app khula ho (phone notification nahi bhejta). Time aapke phone ki clock se dekhta hai. Bubble Off karne par bhi 3-loss warning aur messages Bot ke chat me milte rahenge.</p>
    <h2 style="margin-top:20px">Backup &amp; App</h2>
    <div class="actions" style="margin-top:0"><button class="secondary" id="backupBtn">💾 Backup</button><button class="secondary" id="restoreBtn">♻ Restore</button><button class="primary" id="installBtn" hidden>📲 Install App</button></div>
    <p class="note">Phone badalne, app hatane ya browser data clear karne se pehle Backup copy karke kahin save kar lo (WhatsApp / Notes).</p>
@@ -228,6 +281,7 @@ html,body{overscroll-behavior:none}body{touch-action:manipulation}
 </div>
 <div class="modal center" id="popupModal" hidden>
  <div class="popup" id="popup" role="dialog" aria-modal="true">
+  <div class="by"><svg class="bi"><use href="#botIc"/></svg> EDGE Bot</div>
   <div class="em" id="popEm"></div>
   <h3 id="popTitle"></h3>
   <p id="popMsg"></p>
@@ -235,6 +289,18 @@ html,body{overscroll-behavior:none}body{touch-action:manipulation}
   <button class="cta" id="popOk">OK</button>
  </div>
 </div>
+<div class="modal" id="botModal" hidden>
+ <div class="sheet">
+  <div class="sheethead"><div class="botid"><span class="bav big"><svg class="bi"><use href="#botIc"/></svg></span><div><b>EDGE Bot</b><small>Tumhara trading saathi · online</small></div></div><button class="secondary tiny" id="closeBot">✕</button></div>
+  <div class="botbody">
+   <div id="botStatus"></div>
+   <h4 class="bh">Messages</h4>
+   <div id="botFeedBox"></div>
+  </div>
+  <div class="actions"><button class="secondary tiny" id="botClear">🗑 Messages saaf karo</button></div>
+ </div>
+</div>
+<div class="bbl" id="botBubble" role="status" aria-live="polite"><span class="bav"><svg class="bi"><use href="#botIc"/></svg></span><div class="bt" id="bblTxt"></div><button class="x" id="bblX" type="button" aria-label="Band karo">✕</button></div>
 <div class="toast" id="toast"></div>
 <script>
 const $=id=>document.getElementById(id);
@@ -278,7 +344,7 @@ function render(){
  $('current').textContent=fmt(cap);$('remaining').textContent=fmt(remaining);$('pnl').textContent=(pnl>=0?'+':'')+fmt(pnl);$('pnl').className=pnl>=0?'green':'red';$('feeSmall').textContent='Fees paid: '+fmt(trades.reduce((v,t)=>v+(t.fee||0),0));
  $('progressText').textContent=pct.toFixed(1)+'%';$('progress').style.width=pct+'%';
  $('totalTrades').textContent=trades.length;$('wl').textContent=trades.filter(t=>t.result==='TARGET').length+' / '+trades.filter(t=>t.result==='SL').length;$('beCount').textContent=trades.filter(t=>t.result==='BE').length;
- drawChart();updateCool();
+ drawChart();updateCool();updateBotUI();
  const list=$('tradeList');
  if(!trades.length){list.innerHTML='<div class="empty">Abhi koi trade add nahi hua hai.</div>';return;}
  list.innerHTML='';
@@ -322,7 +388,7 @@ $('addTrade').addEventListener('click',()=>{
  trades.push({result,sl:e.sl>0?e.sl:0,lots:e.lots,lotsManual:e.manualLots,actualRisk:e.actualRisk,manualUsd:man,ts:Date.now(),pnl:0,capBefore:0,capAfter:0});
  recalculate();save();$('slPoints').value='';$('manualLots').value='';$('manualAmt').value='';$('manualSide').value='P';$('result').value='SL';syncManual();toast('Trade #'+String(trades.length).padStart(2,'0')+' add ho gaya ✓');afterTrade();
 });
-$('reset').addEventListener('click',()=>{if(!confirm('Reset all settings and trade history?'))return;localStorage.removeItem('edgeCapitalPlanner');trades=[];$('startCapital').value=300;$('targetCapital').value=10000;$('risk').value=2;$('rr').value=3;$('fx').value=92.64;$('contract').value=.001;$('feePerLot').value=0.0004363;$('slPoints').value='';$('manualLots').value='';$('manualAmt').value='';$('manualSide').value='P';syncManual();recalculate();});
+$('reset').addEventListener('click',()=>{if(!confirm('Reset all settings and trade history?'))return;localStorage.removeItem('edgeCapitalPlanner');trades=[];$('startCapital').value=300;$('targetCapital').value=10000;$('risk').value=2;$('rr').value=3;$('fx').value=92.64;$('contract').value=.001;$('feePerLot').value=0.0004363;$('slPoints').value='';$('manualLots').value='';$('manualAmt').value='';$('manualSide').value='P';syncManual();recalculate();botReset();});
 $('clearTrades').addEventListener('click',()=>{if(!confirm('Delete all trade history?'))return;trades=[];recalculate();save();});
 function buildCsv(){
  const rows=[['Trade No','Result','SL Points','Lots','Manual P/L USD','Gross P/L INR','Fee INR','Net P/L INR','Capital After']];
@@ -466,7 +532,7 @@ function updateCool(){
   if(!coolTimer)coolTimer=setInterval(updateCool,1000);
  }else if(coolTimer){
   clearInterval(coolTimer);coolTimer=null;
-  if(wasCool){if(popupKind==='warn')closePopup();toast('Cooldown khatam ✓ — plan ke saath wapas aao');}
+  if(wasCool){if(popupKind==='warn')closePopup();toast('Cooldown khatam ✓ — plan ke saath wapas aao');botSay(`${nm()}, 1 ghante ka cooldown khatam ✓ Ab wapas aao — par sirf apne plan ke setup par, revenge trade nahi.`,{kind:'good'});}
  }
  wasCool=on;
 }
@@ -484,17 +550,164 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closePopup();});
 function afterTrade(){
  chartSel=null;drawChart();
  const last=trades[trades.length-1];if(!last)return;
- if(last.result==='SL'){
-  const n=streak('SL'),left=cooldownLeft();
-  if(n>=3&&left>0)openPopup('warn',{em:'⛔',title:'Ruko — No Trade Zone',msg:`${n} losses lagatar ho gaye. Agle 1 ghante koi trade mat lo. Chart se door ho jao, paani piyo aur plan dobara dekho — revenge trade sabse bada dushman hai.`,big:mmss(left),btn:'Samajh gaya, break leta hoon'});
- }else if(last.result==='TARGET'){
-  const n=streak('TARGET');
-  if(n>=3){
+ botOnTrade(last);
+}
+
+// ---- EDGE Bot: shabashi, satarkta, market-time advice, step-up goals ----
+const GOAL_START=6,GOAL_STEP=2,GOAL_MAX=20,GOAL_TOL=1,NUDGE_MS=30*60*1000;
+const FEED_KEY='edgeBotFeed',PREF_KEY='edgeBotPrefs',SESS_KEY='edgeBotSession';
+const lsGet=k=>{try{return localStorage.getItem(k);}catch(e){return null;}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
+const lsJson=k=>{try{return JSON.parse(lsGet(k));}catch(e){return null;}};
+const botPrefs=Object.assign({name:'Shivam',bubbles:true},(p=>p&&typeof p==='object'&&!Array.isArray(p)?p:{})(lsJson(PREF_KEY)));
+let botFeed=(f=>Array.isArray(f)?f.filter(m=>m&&typeof m.x==='string'&&Number.isFinite(m.t)).slice(-40):[])(lsJson(FEED_KEY));
+let botUnread=0,bubbleTimer=null,lastNudge=Date.now();
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const nm=()=>String(botPrefs.name||'').trim()||'Shivam';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const botOpen=()=>!$('botModal').hidden;
+const savePrefs=()=>lsSet(PREF_KEY,JSON.stringify(botPrefs));
+function timeStr(d=new Date()){const h=d.getHours();return ((h+11)%12+1)+':'+String(d.getMinutes()).padStart(2,'0')+' '+(h<12?'AM':'PM');}
+
+// goal ladder: 6% -> 8% -> 10% ... computed from the trade history (net profit % of capital before the trade)
+const tradePct=t=>t.capBefore>0?t.pnl/t.capBefore*100:0;
+const goalHit=(t,goal)=>tradePct(t)>=goal-GOAL_TOL;
+function goalAt(n){let goal=GOAL_START,done=0;for(let i=0;i<n&&i<trades.length;i++){if(goalHit(trades[i],goal)){done++;goal=Math.min(GOAL_MAX,goal+GOAL_STEP);}}return {goal,done};}
+
+// market time windows (phone clock): sleep 12AM-5AM · low volume 12PM-5:30PM · peak 6:30PM-10:30PM
+const SESS={
+ sleep:{ic:'😴',chip:'Sleep time',cls:'sl',win:'12:00 AM – 5:00 AM'},
+ morning:{ic:'🌅',chip:'Subah',cls:'mo',win:'5:00 AM – 12:00 PM'},
+ low:{ic:'🐢',chip:'Low volume',cls:'lo',win:'12:00 PM – 5:30 PM'},
+ pre:{ic:'⏳',chip:'Prime time jald',cls:'pre',win:'5:30 PM – 6:30 PM'},
+ peak:{ic:'🔥',chip:'Peak momentum',cls:'pk',win:'6:30 PM – 10:30 PM'},
+ late:{ic:'🌙',chip:'Wind down',cls:'lt',win:'10:30 PM – 12:00 AM'}
+};
+function session(d=new Date()){const m=d.getHours()*60+d.getMinutes();return m<300?'sleep':m<720?'morning':m<1050?'low':m<1110?'pre':m<1350?'peak':'late';}
+function sessMsg(k,tm){const n=nm();return {
+ sleep:`${n}, ${tm} ho gaye hain 😴 Ab trading band karo aur so jao. Neend poori hogi tabhi kal sahi decision loge — thaka dimaag revenge trade karwata hai.`,
+ morning:`Good morning ${n}! ☀️ Din ka plan banao, levels mark karo. Asli momentum shaam 6:30 PM se raat 10:30 PM tak hota hai — tab tak aaram se tayyari.`,
+ low:`${n}, abhi 12:00 PM–5:30 PM ka low volume time hai 🐢 Move chhote aur fake-out wale hote hain. Force trade mat lo — 6:30 PM ka wait karo, momentum wahin milega.`,
+ pre:`${n}, 6:30 PM me bas thodi der hai ⏳ Levels mark kar lo aur risk fix kar lo. Prime time shuru hone wala hai.`,
+ peak:`${n}, ab 6:30 PM–10:30 PM ka peak momentum time hai 🔥 Focus rakho — par sirf apne plan wale setup lo, jaldbazi nahi.`,
+ late:`${n}, 10:30 PM ke baad momentum dheela padta hai 🌙 Naye trade soch-samajh kar lo, aur 12:00 baje se pehle screen band karke so jao.`
+}[k];}
+const sleepNudge=tm=>`${nm()}, ${tm} ho gaya 😴 Screen band karo aur so jao — kal ka edge aaj ki neend se banta hai.`;
+
+const PRAISE=[
+ 'Shabaash {n}! 👏 Plan follow kiya aur result mila.',
+ 'Zabardast trade {n}! 🔥 Discipline hi tumhara edge hai.',
+ 'Mast kaam {n}! 💪 Yahi process baar-baar repeat karo.',
+ 'Wah {n}! 🎯 Target hit — sabr ka phal meetha hota hai.',
+ 'Bahut badhiya {n}! ✨ Profit bank karo, overconfidence se bacho.'
+];
+const SL_MSGS=[
+ '{n}, SL lag gaya — loss trading ka hissa hai 🙂 Par ab satark raho: agla trade tabhi jab setup saaf ho.',
+ '{n}, SL hit hua — ab satark ho jao ⚠️ Jaldi mat karo, 2 minute ruk kar dekho: kya entry plan se hat kar li thi?',
+ 'SL aaya {n} — chhota loss, bada sabak 🛡️ Satark raho, revenge trade bilkul nahi.'
+];
+
+function showBubble(text,kind){
+ const b=$('botBubble');$('bblTxt').textContent=text;
+ b.className='bbl '+(kind==='good'?'good ':kind==='bad'?'bad ':'')+'show';
+ clearTimeout(bubbleTimer);bubbleTimer=setTimeout(hideBubble,Math.min(14000,5000+text.length*45));
+ const bb=$('botBtn');bb.classList.remove('wig');void bb.offsetWidth;bb.classList.add('wig');
+}
+function hideBubble(){$('botBubble').classList.remove('show');}
+function updateBotBadge(){const n=$('botNb');n.textContent=botUnread>9?'9+':String(botUnread);$('botBtn').classList.toggle('has',botUnread>0);}
+function botSay(text,o={}){
+ botFeed.push({t:Date.now(),k:o.kind||'info',x:text});
+ if(botFeed.length>40)botFeed.splice(0,botFeed.length-40);
+ lsSet(FEED_KEY,JSON.stringify(botFeed));
+ if(botOpen()){renderBotFeed();return;}
+ if(!o.read){botUnread++;updateBotBadge();}
+ if(o.bubble!==false&&botPrefs.bubbles)showBubble(text,o.kind);
+}
+function renderBotFeed(){
+ const box=$('botFeedBox');
+ if(!botFeed.length){box.innerHTML='<div class="empty" style="padding:16px 8px">Abhi koi message nahi.</div>';return;}
+ box.innerHTML=botFeed.slice().reverse().map(m=>{const d=new Date(m.t);return `<div class="bmsg ${m.k==='good'||m.k==='bad'?m.k:''}"><span class="bav"><svg class="bi"><use href="#botIc"/></svg></span><div class="bbody">${esc(m.x)}<small>${d.toLocaleDateString('en-IN',{day:'numeric',month:'short'})} · ${timeStr(d)}</small></div></div>`;}).join('');
+}
+function renderBotStatus(){
+ const s=settings(),cap=currentCapital(),k=session(),S=SESS[k],g=goalAt(trades.length);
+ const need=s.risk*s.rr*100,cl=cooldownLeft(),slN=streak('SL'),wN=streak('TARGET');
+ const lv=[];for(let v=GOAL_START;v<=GOAL_MAX;v+=GOAL_STEP)lv.push(v);
+ const ci=Math.round((g.goal-GOAL_START)/GOAL_STEP);
+ const lad=lv.map((v,i)=>`<i class="${i<ci?'d':i===ci?'c':''}">${i<ci?'✓ ':''}${v}%</i>`).join('');
+ const amt=cap>0?`≈ ${fmt(cap*g.goal/100)} profit`:'';
+ const rule=`Net profit ${g.goal-GOAL_TOL}%+ ho to goal complete (fee + lot rounding ke liye 1% margin). Goal hit hote hi bot ${GOAL_STEP}% badha deta hai; SL / BE par goal wahi rehta hai.`;
+ const setNote=need>0?` Abhi ki setting: Risk ${+(s.risk*100).toFixed(1)}% × 1:${s.rr} ≈ ${+need.toFixed(1)}% max profit/trade.`+(need+.05<g.goal?' Is goal ke liye R:R / setup behtar chahiye — risk badhane ki jaldi mat karo.':''):'';
+ $('botStatus').innerHTML=
+  `<div class="bcard"><h4>${S.ic} Abhi ka market time</h4><b>${S.chip}</b> · ${S.win}<br>${esc(sessMsg(k,timeStr()))}</div>`+
+  `<div class="bcard"><h4>🎯 Next trade goal</h4><span class="gv">${g.goal}%</span>${amt}<div class="lad">${lad}</div><span class="mut">${esc(rule+setNote)}</span></div>`+
+  `<div class="bcard"><h4>🛡️ Discipline</h4>${cl>0?`⛔ Cooldown chal raha hai — ~${Math.ceil(cl/60000)} min baaki. Abhi trade nahi.`:`Lagatar SL: <b>${slN}</b> / 3 · Lagatar profit: <b>${wN}</b>`}</div>`;
+}
+function updateBotUI(){
+ const cap=currentCapital(),g=goalAt(trades.length),k=session(),S=SESS[k];
+ $('goalTxt').innerHTML=`🎯 Next trade goal: <b>${g.goal}%</b>`+(cap>0?` <span style="color:var(--muted)">≈ ${fmt(cap*g.goal/100)}</span>`:'');
+ const sc=$('sessChip');sc.textContent=S.ic+' '+S.chip;sc.className='sc '+S.cls;
+ updateBotBadge();
+ if(botOpen())renderBotStatus();
+}
+function openBot(){hideBubble();botUnread=0;updateBotBadge();renderBotStatus();renderBotFeed();$('botModal').hidden=false;$('botModal').querySelector('.botbody').scrollTop=0;}
+function closeBot(){$('botModal').hidden=true;}
+
+function botOnTrade(last){
+ const n=nm(),idx=trades.length-1,gb=goalAt(idx),ga=goalAt(idx+1),pct=tradePct(last).toFixed(1),hit=goalHit(last,gb.goal);
+ const cap=currentCapital(),k=session(),fill=s=>s.replaceAll('{n}',n);
+ const extra=k==='sleep'?` Aur ${timeStr()} ho gaye — ab so jao 😴`:k==='low'?' Note: abhi low-volume time hai (12:00–5:30 PM) — fake moves zyada hote hain, best momentum 6:30–10:30 PM me milta hai.':'';
+ if(last.result==='TARGET'){
+  const goalLine=ga.goal>gb.goal?`Next trade ka goal: ${ga.goal}% (≈ ${fmt(cap*ga.goal/100)}). Thoda-thoda badhate chalo 🚀`:`Ab ${GOAL_MAX}% ke max goal level par ho — isi consistency ko banaye rakho.`;
+  const goalBit=hit?`🏆 ${gb.goal}% goal complete (profit ${pct}%) — Well done ${n}! ${goalLine}`:`Profit ${pct}% hua, goal ${gb.goal}% tha — goal wahi rahega, agle trade me phir koshish karo 💪`;
+  const w=streak('TARGET');
+  if(w>=3){
    let i;do{i=Math.floor(Math.random()*WIN_MSGS.length);}while(i===lastWinMsg&&WIN_MSGS.length>1);lastWinMsg=i;
-   const s=settings(),cap=currentCapital(),rem=Math.max(0,s.target-cap);
-   openPopup('win',{em:'🔥',title:`${n} Profit lagatar!`,msg:WIN_MSGS[i]+(rem>0?` Target se ab ${fmt(rem)} door.`:' Target capital pe pahunch gaye! 🎯'),big:fmt(cap),btn:'Chalo aage badhte hain'});
-  }
- }
+   const s=settings(),rem=Math.max(0,s.target-cap);
+   const msg=goalBit+' '+WIN_MSGS[i]+(rem>0?` Target se ab ${fmt(rem)} door.`:' Target capital pe pahunch gaye! 🎯');
+   openPopup('win',{em:'🔥',title:`${w} Profit lagatar!`,msg,big:fmt(cap),btn:'Chalo aage badhte hain'});
+   botSay(`${w} profit lagatar! `+msg+extra,{kind:'good',bubble:false,read:true});
+  }else botSay(fill(rnd(PRAISE))+' '+goalBit+extra,{kind:'good'});
+ }else if(last.result==='SL'){
+  const c=streak('SL'),left=cooldownLeft();
+  if(c>=3&&left>0){
+   const msg=`${n}, ${c} losses lagatar ho gaye. Agle 1 ghante koi trade mat lo. Chart se door ho jao, paani piyo aur plan dobara dekho — revenge trade sabse bada dushman hai.`+(k==='sleep'?' Waise bhi raat ho gayi hai — so jao 😴':'');
+   openPopup('warn',{em:'⛔',title:'Ruko — No Trade Zone',msg,big:mmss(left),btn:'Samajh gaya, break leta hoon'});
+   botSay(msg,{kind:'bad',bubble:false,read:true});
+  }else if(c===2)botSay(`${n}, 2 SL lagatar ⚠️ Ab bahut satark ho jao. Ek aur SL aaya to 1 ghante ka no-trade break lagega. Agla trade sirf A+ setup par.`+extra,{kind:'bad'});
+  else botSay(fill(rnd(SL_MSGS))+` Goal ${ga.goal}% wahi hai — jaldi nahi, sahi setup ka wait.`+extra,{kind:'bad'});
+ }else botSay(`${n}, break-even — capital bach gaya 👍 Fee gayi par exit disciplined tha. Goal ${ga.goal}% wahi hai, agle setup ka wait karo.`+extra,{kind:'info'});
+ updateBotUI();
+}
+function botWelcome(){
+ const n=nm(),g=goalAt(trades.length),cap=currentCapital();
+ botSay(`Namaste ${n}! Main EDGE Bot hoon 🤖 Achhe trade par shabashi, SL par chetavani, aur 3 losses ke baad break — sab main sambhalunga. Tumhara next trade goal: ${g.goal}%${cap>0?` (≈ ${fmt(cap*g.goal/100)})`:''}. Complete hote hi ${Math.min(GOAL_MAX,g.goal+GOAL_STEP)}% ka goal dunga 🎯`,{kind:'info'});
+}
+// time-based messages: once per window per day (sleep: on every open + every 30 min while open)
+function sessionTick(first,quiet){
+ const d=new Date(),k=session(d),sig=d.toDateString()+'|'+k,tm=timeStr(d);
+ if(first&&k==='sleep'){lsSet(SESS_KEY,sig);lastNudge=Date.now();botSay(sessMsg(k,tm),{kind:'info'});}
+ else if(lsGet(SESS_KEY)!==sig){lsSet(SESS_KEY,sig);lastNudge=Date.now();if(!quiet)botSay(sessMsg(k,tm),{kind:'info'});}
+ else if(k==='sleep'&&Date.now()-lastNudge>=NUDGE_MS){lastNudge=Date.now();botSay(sleepNudge(tm),{kind:'info'});}
+ updateBotUI();
+}
+function botReset(){botFeed=[];botUnread=0;lsSet(FEED_KEY,'[]');lsSet(SESS_KEY,'');hideBubble();updateBotBadge();botWelcome();sessionTick(true,true);}
+function botInit(){
+ $('botName').value=botPrefs.name;$('botBubbles').value=botPrefs.bubbles?'1':'0';
+ $('botBtn').addEventListener('click',()=>botOpen()?closeBot():openBot());
+ $('goalStrip').addEventListener('click',openBot);
+ $('botBubble').addEventListener('click',openBot);
+ $('bblX').addEventListener('click',e=>{e.stopPropagation();hideBubble();});
+ $('closeBot').addEventListener('click',closeBot);
+ $('botModal').addEventListener('click',e=>{if(e.target.id==='botModal')closeBot();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeBot();});
+ $('botClear').addEventListener('click',()=>{botFeed=[];lsSet(FEED_KEY,'[]');renderBotFeed();});
+ $('botName').addEventListener('input',()=>{botPrefs.name=$('botName').value.trim().slice(0,20);savePrefs();updateBotUI();});
+ $('botBubbles').addEventListener('change',()=>{botPrefs.bubbles=$('botBubbles').value==='1';savePrefs();if(!botPrefs.bubbles)hideBubble();});
+ const fresh=!botFeed.length;
+ if(fresh)botWelcome();
+ sessionTick(true,fresh);
+ setInterval(()=>sessionTick(false),60000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)sessionTick(false);});
 }
 
 // ---- App (PWA) hooks ----
@@ -509,6 +722,6 @@ if(navigator.storage&&navigator.storage.persist){navigator.storage.persist().cat
 function showTab(name){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id==='panel'+name));}
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
 let toastTimer;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),1800);}
-load();
+load();botInit();
 </script>
 </body></html>
