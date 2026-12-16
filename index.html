@@ -165,27 +165,75 @@ html,body{overscroll-behavior:none}body{touch-action:manipulation}
 .bbody small{display:block;color:var(--muted);font-size:10.5px;margin-top:3px}
 .bmsg.good .bbody{border-color:rgba(34,211,160,.35)}.bmsg.bad .bbody{border-color:rgba(255,107,133,.38)}
 .popup .by{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:11px;letter-spacing:.8px;text-transform:uppercase;margin-bottom:8px}
+
+/* friend-bot upgrade */
+body{--eL:1;--eR:1;--eH:0;--eW:0;--eC:0;--mS:1;--mB:0;--mD:0;--mT:0;--bS:0;--tr:0;--zz:0;--ht:1}
+body[data-mood=wink]{--eR:0;--eW:1}
+body[data-mood=joy]{--eL:0;--eR:0;--eH:1;--mS:0;--mB:1}
+body[data-mood=sad]{--bS:1;--mS:0;--mD:1;--tr:1;--ht:0}
+body[data-mood=tease]{--eR:0;--eW:1;--mS:0;--mT:1}
+body[data-mood=sleep]{--eL:0;--eR:0;--eC:1;--zz:1;--ht:0}
+.botbtn{background:linear-gradient(145deg,#ffd3e6,#b98bff);border:2px solid #ffe08a;box-shadow:0 6px 18px rgba(255,92,154,.35);animation:glow 2.8s infinite}
+@keyframes glow{0%{box-shadow:0 0 0 0 rgba(255,122,182,.55),0 6px 18px rgba(255,92,154,.35)}70%,100%{box-shadow:0 0 0 10px rgba(255,122,182,0),0 6px 18px rgba(255,92,154,.35)}}
+.botbtn.wig{animation:wig .7s ease,glow 2.8s infinite}
+.bbody{white-space:pre-line}
+.bmsg.me{justify-content:flex-end}.bmsg.me .bbody{background:rgba(245,196,81,.14);border-color:rgba(245,196,81,.35);border-radius:14px 5px 14px 14px}
+.qa{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 9px}
+.qcard{border-color:rgba(245,196,81,.45);background:rgba(245,196,81,.07)}
+.qo{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.qb{text-align:left;background:rgba(255,255,255,.07);border:1px solid var(--line);padding:9px 11px;font-weight:650;font-size:12.5px}
+.qb:active{background:rgba(245,196,81,.2)}
+.chartcard{border-color:rgba(245,196,81,.25);background:linear-gradient(160deg,rgba(245,196,81,.08),rgba(34,211,160,.05) 60%,rgba(255,255,255,.02));box-shadow:0 10px 30px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.06)}
+.charthead{align-items:center}
+.roi{font-style:normal;font-size:11px;font-weight:850;padding:2px 8px;border-radius:99px;margin-right:auto;margin-left:8px}
+.roi.up{background:rgba(34,211,160,.16);color:#6ff0c8}.roi.dn{background:rgba(255,107,133,.16);color:#ff9aaa}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:dr 1.1s ease-out forwards}@keyframes dr{to{stroke-dashoffset:0}}
+.fade{animation:fd .9s ease both}@keyframes fd{from{opacity:0}to{opacity:1}}
+.ping{transform-box:fill-box;transform-origin:center;animation:ping 1.8s ease-out infinite}@keyframes ping{from{transform:scale(1);opacity:.9}to{transform:scale(3.2);opacity:0}}
+@media(prefers-reduced-motion:reduce){.draw,.fade,.ping,.botbtn{animation:none!important}.draw{stroke-dashoffset:0}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="botIc" viewBox="0 0 64 64"><defs><linearGradient id="gBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe6f0"/><stop offset="1" stop-color="#f6a6c8"/></linearGradient><clipPath id="gClip"><circle cx="32" cy="32" r="32"/></clipPath></defs><circle cx="32" cy="32" r="32" fill="url(#gBg)"/><g clip-path="url(#gClip)">
-<path d="M12 40C9 20 19 6 32 6S55 20 52 40C51 48 53 55 57 62H7C11 55 13 48 12 40Z" fill="#2a1830"><animateTransform attributeName="transform" type="rotate" values="-1.2 32 8;1.2 32 8;-1.2 32 8" dur="4s" repeatCount="indefinite"/></path>
-<path d="M12 64C12 54 21 49 32 49S52 54 52 64Z" fill="#ff5c9a"/><path d="M26.5 49L32 56L37.5 49L36 40H28Z" fill="#f4c3a4"/>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="botIc" viewBox="0 0 64 64"><defs>
+<linearGradient id="gBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb8d6"/><stop offset=".55" stop-color="#d36ad8"/><stop offset="1" stop-color="#5b45ff"/></linearGradient>
+<linearGradient id="gHair" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#52286f"/><stop offset="1" stop-color="#1c0e30"/></linearGradient>
+<linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2b0"/><stop offset="1" stop-color="#e8a317"/></linearGradient>
+<radialGradient id="gIris" cx=".5" cy=".35" r=".75"><stop offset="0" stop-color="#d6a4ff"/><stop offset="1" stop-color="#3a1a6b"/></radialGradient>
+<clipPath id="gClip"><circle cx="32" cy="32" r="32"/></clipPath></defs>
+<circle cx="32" cy="32" r="32" fill="url(#gBg)"/>
+<g clip-path="url(#gClip)">
+<g fill="#fff" opacity=".2"><rect x="4" y="38" width="3.2" height="16" rx="1"/><rect x="9.500" y="32" width="3.2" height="12" rx="1"/><rect x="51.500" y="34" width="3.2" height="14" rx="1"/><rect x="57" y="28" width="3.2" height="18" rx="1"/></g>
+<path d="M11 38C8 18 18 5 32 5S56 18 53 38C52 47 55 56 59 64H5C9 56 12 47 11 38Z" fill="url(#gHair)"><animateTransform attributeName="transform" type="rotate" values="-1.2 32 8;1.2 32 8;-1.2 32 8" dur="4s" repeatCount="indefinite"/></path>
+<path d="M10 64C11 53 20 49 32 49S53 53 54 64Z" fill="#14c9a3"/><path d="M17 53Q32 62 47 53L49 64H15Z" fill="#ff4f93"/><path d="M24 50.500Q32 57 40 50.500" fill="none" stroke="url(#gGold)" stroke-width="1.800" stroke-linecap="round"/>
+<path d="M27 45L32 54L37 45L36 40H28Z" fill="#f0b496"/>
 <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -1;0 0" dur="3s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="rotate" values="-1.5 32 48;1.5 32 48;-1.5 32 48" dur="5s" repeatCount="indefinite"/>
-<ellipse cx="32" cy="30" rx="12" ry="14" fill="#ffdcc4"/>
-<path d="M19 29C18 14 27 10 33 10C41 10 46 17 45 29C42 23 38 19.5 33 18.5C29 22 24 25.5 19 29Z" fill="#2a1830"/><path d="M25 14Q32 9.500 40 14" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="1.500" stroke-linecap="round"/>
-<ellipse cx="26.500" cy="31" rx="2.500" ry="3" fill="#3a2142"><animate attributeName="ry" values="3;3;.3;3" keyTimes="0;.92;.96;1" dur="4s" repeatCount="indefinite"/></ellipse><ellipse cx="37.500" cy="31" rx="2.500" ry="3" fill="#3a2142"><animate attributeName="ry" values="3;3;.3;3" keyTimes="0;.92;.96;1" dur="4s" repeatCount="indefinite"/></ellipse>
-<circle cx="27.400" cy="29.900" r=".9" fill="#fff"><animate attributeName="r" values=".9;.9;0;.9" keyTimes="0;.92;.96;1" dur="4s" repeatCount="indefinite"/></circle><circle cx="38.400" cy="29.900" r=".9" fill="#fff"><animate attributeName="r" values=".9;.9;0;.9" keyTimes="0;.92;.96;1" dur="4s" repeatCount="indefinite"/></circle>
-<path d="M23.400 29.200Q26.500 26.800 29.800 28.900M34.200 28.900Q37.500 26.800 40.600 29.200" fill="none" stroke="#2a1830" stroke-width="1.200" stroke-linecap="round"/>
-<circle cx="22.800" cy="36.500" r="2.300" fill="#ff7fa8" opacity=".4"/><circle cx="41.200" cy="36.500" r="2.300" fill="#ff7fa8" opacity=".4"/>
+<circle cx="19.500" cy="33.500" r="2.200" fill="#ffdcc4"/><circle cx="44.500" cy="33.500" r="2.200" fill="#ffdcc4"/>
+<path d="M19.500 36Q17.300 38.600 19.500 40.800Q21.700 38.600 19.500 36Z" fill="url(#gGold)"/><path d="M44.500 36Q42.300 38.600 44.500 40.800Q46.700 38.600 44.500 36Z" fill="url(#gGold)"/>
+<ellipse cx="32" cy="30" rx="12.500" ry="14" fill="#ffdcc4"/>
+<path d="M19.500 31C17 15 27 9.500 32 11.500C30 17 25 24 19.500 31Z" fill="url(#gHair)"/><path d="M44.500 31C47 15 37 9.500 32 11.500C34 17 39 24 44.500 31Z" fill="url(#gHair)"/>
+<path d="M22 17Q27 11 32 12" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.200" stroke-linecap="round"/>
+<circle cx="32" cy="19" r="1.150" fill="#ff1f5a"/>
+<g transform="translate(42.500 17.500) rotate(25)"><rect x="-4.500" y="-2.200" width="9" height="4.400" rx="2.200" fill="url(#gGold)"/><path d="M-2.600 1L-.3-1.200L1 .2L2.800-1.800" fill="none" stroke="#2a1c00" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></g>
+<path d="M23.500 25.400Q26.500 23.500 29.800 24.800M34.200 24.800Q37.500 23.500 40.500 25.400" fill="none" stroke="#3a1a52" stroke-width="1" stroke-linecap="round" style="opacity:calc(1 - var(--bS,0))"/>
+<path d="M23.500 26Q26.500 25.600 29.800 23.400M34.200 23.400Q37.500 25.600 40.500 26" fill="none" stroke="#3a1a52" stroke-width="1" stroke-linecap="round" style="opacity:var(--bS,0)"/>
+<g style="opacity:var(--eL,1)"><ellipse cx="26.500" cy="30.600" rx="2.700" ry="3.300" fill="url(#gIris)"><animate attributeName="ry" values="3.300;3.300;.3;3.300" keyTimes="0;.92;.96;1" dur="4s" repeatCount="indefinite"/></ellipse><ellipse cx="26.500" cy="30.900" rx="1.300" ry="1.900" fill="#1b0d2e"><animate attributeName="ry" values="1.900;1.900;.2;1.900" keyTimes="0;.92;.96;1" dur="4s" repeatCount="indefinite"/></ellipse><circle cx="27.500" cy="29.500" r=".9" fill="#fff"/><circle cx="25.600" cy="32" r=".45" fill="#fff"/><path d="M22.800 28.700Q26.500 26.200 30 28.500M22.800 28.700L21.600 27.400" fill="none" stroke="#1c0e30" stroke-width="1.500" stroke-linecap="round"/></g>
+<g style="opacity:var(--eR,1)"><ellipse cx="37.500" cy="30.600" rx="2.700" ry="3.300" fill="url(#gIris)"><animate attributeName="ry" values="3.300;3.300;.3;3.300" keyTimes="0;.92;.96;1" dur="4s" repeatCount="indefinite"/></ellipse><ellipse cx="37.500" cy="30.900" rx="1.300" ry="1.900" fill="#1b0d2e"><animate attributeName="ry" values="1.900;1.900;.2;1.900" keyTimes="0;.92;.96;1" dur="4s" repeatCount="indefinite"/></ellipse><circle cx="38.500" cy="29.500" r=".9" fill="#fff"/><circle cx="36.600" cy="32" r=".45" fill="#fff"/><path d="M34 28.500Q37.500 26.200 41.200 28.700M41.200 28.700L42.400 27.400" fill="none" stroke="#1c0e30" stroke-width="1.500" stroke-linecap="round"/></g>
+<path d="M23.500 30.800Q26.500 26.800 29.500 30.800M34.500 30.800Q37.500 26.800 40.500 30.800" fill="none" stroke="#1c0e30" stroke-width="1.600" stroke-linecap="round" style="opacity:var(--eH,0)"/>
+<path d="M34.500 30.800Q37.500 27.200 40.500 30.800" fill="none" stroke="#1c0e30" stroke-width="1.600" stroke-linecap="round" style="opacity:var(--eW,0)"/>
+<path d="M23.500 30Q26.500 32.200 29.500 30M34.500 30Q37.500 32.200 40.500 30" fill="none" stroke="#1c0e30" stroke-width="1.400" stroke-linecap="round" style="opacity:var(--eC,0)"/>
+<ellipse cx="23" cy="36.500" rx="2.600" ry="1.600" fill="#ff6f9f" opacity=".45"/><ellipse cx="41" cy="36.500" rx="2.600" ry="1.600" fill="#ff6f9f" opacity=".45"/>
 <path d="M31.400 35.200Q32 36.200 32.700 35.400" fill="none" stroke="#d99a82" stroke-width=".7" stroke-linecap="round"/>
-<path d="M28.800 39.400Q32 42.300 35.200 39.400" fill="none" stroke="#e0457b" stroke-width="1.300" stroke-linecap="round"><animate attributeName="d" dur="5s" repeatCount="indefinite" values="M28.800 39.400Q32 42.300 35.200 39.400;M28.200 39.200Q32 43.600 35.800 39.200;M28.800 39.400Q32 42.300 35.200 39.400"/></path>
+<path d="M28.500 38.400Q32 41.400 35.500 38.400" fill="none" stroke="#e0457b" stroke-width="1.400" stroke-linecap="round" style="opacity:var(--mS,1)"/>
+<g style="opacity:var(--mB,0)"><path d="M27.800 38Q32 46 36.200 38Z" fill="#c2185b"/><path d="M29.600 42.200Q32 40.600 34.400 42.200Q32 44.600 29.600 42.200Z" fill="#ff8fab"/></g>
+<path d="M29 41.400Q32 38.600 35 41.400" fill="none" stroke="#e0457b" stroke-width="1.300" stroke-linecap="round" style="opacity:var(--mD,0)"/>
+<g style="opacity:var(--mT,0)"><path d="M28.500 38.400Q32 41.200 35.500 38.400" fill="none" stroke="#e0457b" stroke-width="1.400" stroke-linecap="round"/><path d="M32.200 40.200Q35 40.200 34.600 42.600Q32.600 44.200 31.400 42.400Q31 40.800 32.200 40.200Z" fill="#ff7aa2"/></g>
+<path d="M24.800 34Q23.300 36.600 24.800 38Q26.300 36.600 24.800 34Z" fill="#8be0ff" style="opacity:var(--tr,0)"/>
 <path d="M13.500 36C12 46 14 53 10.500 60H19.500C20.500 52 20.500 44 20 36Z" fill="#3a2342"><animateTransform attributeName="transform" type="rotate" values="1.500 17 36;-1.500 17 36;1.500 17 36" dur="3.400s" repeatCount="indefinite"/></path>
 <path d="M50.500 36C52 46 50 53 53.500 60H44.500C43.500 52 43.500 44 44 36Z" fill="#3a2342"><animateTransform attributeName="transform" type="rotate" values="-1.500 47 36;1.500 47 36;-1.500 47 36" dur="3.400s" repeatCount="indefinite"/></path>
-<g transform="translate(43 14)" fill="#fff"><circle cy="-2.400" r="1.900"/><circle cx="2.300" cy="-.7" r="1.900"/><circle cx="1.400" cy="2" r="1.900"/><circle cx="-1.400" cy="2" r="1.900"/><circle cx="-2.300" cy="-.7" r="1.900"/><circle r="1.500" fill="#ffc93c"/></g>
 </g></g>
 <path d="M10 9l1.200 3.300 3.300 1.200-3.300 1.200L10 18l-1.200-3.300L5.500 13.500l3.300-1.200Z" fill="#fff"><animate attributeName="opacity" values=".15;1;.15" dur="2.200s" repeatCount="indefinite"/></path>
-<g transform="translate(58 30) scale(.8)"><g><animateTransform attributeName="transform" type="translate" values="0 6;0 -10" dur="3s" repeatCount="indefinite"/><path d="M0 -1C-1 -3.200-4.400-2.400-4.400.2C-4.400 2.600-1 4.400 0 5.600C1 4.400 4.400 2.600 4.400.2C4.400-2.400 1-3.200 0-1Z" fill="#ff3d7f"><animate attributeName="opacity" values="0;1;0" dur="3s" repeatCount="indefinite"/></path></g></g>
+<g style="opacity:var(--ht,1)"><g transform="translate(58 30) scale(.8)"><g><animateTransform attributeName="transform" type="translate" values="0 6;0 -10" dur="3s" repeatCount="indefinite"/><path d="M0 -1C-1 -3.200-4.400-2.400-4.400.2C-4.400 2.600-1 4.400 0 5.600C1 4.400 4.400 2.600 4.400.2C4.400-2.400 1-3.200 0-1Z" fill="#ff3d7f"><animate attributeName="opacity" values="0;1;0" dur="3s" repeatCount="indefinite"/></path></g></g></g>
+<g style="opacity:var(--zz,0)" fill="#fff" font-family="system-ui,sans-serif" font-weight="800"><text x="45" y="17" font-size="8">z</text><text x="51" y="10" font-size="6">z</text></g>
 </g></symbol></svg>
 <div class="app">
  <header class="top">
@@ -244,7 +292,7 @@ html,body{overscroll-behavior:none}body{touch-action:manipulation}
   <section class="panel" id="panelLog">
    <h2>Trade-by-Trade Log</h2>
    <div class="chartcard">
-    <div class="charthead"><b>Capital after trade</b><span id="chartInfo"></span></div>
+    <div class="charthead"><b>Capital after trade</b><i class="roi" id="chartRoi"></i><span id="chartInfo"></span></div>
     <div id="chart"></div>
     <div class="xcap">Trade number →</div>
    </div>
@@ -272,7 +320,7 @@ html,body{overscroll-behavior:none}body{touch-action:manipulation}
     <div class="f"><label>Bot aapko is naam se bulayega</label><input id="botName" type="text" maxlength="20" autocomplete="off" placeholder="Shivam"></div>
     <div class="f"><label>Bot bubble messages</label><select id="botBubbles"><option value="1">On</option><option value="0">Off</option></select></div>
    </div>
-   <div class="row r2" style="margin:10px 0 0"><div class="f"><label>Improvement tips (app khula ho tab)</label><select id="botTips"><option value="2">Har 2 min</option><option value="5">Har 5 min</option><option value="10">Har 10 min</option><option value="0">Off</option></select></div><div class="f"></div></div>
+   <div class="row r2" style="margin:10px 0 0"><div class="f"><label>Improvement tips (app khula ho tab)</label><select id="botTips"><option value="1">Har 1 min</option><option value="2">Har 2 min</option><option value="3">Har 3 min</option><option value="5">Har 5 min</option><option value="10">Har 10 min</option><option value="0">Off</option></select></div><div class="f"></div></div>
    <p class="note">Bot sirf tab bolta hai jab app khula ho (phone notification nahi bhejta). Time aapke phone ki clock se dekhta hai. Bubble Off karne par bhi 3-loss warning aur messages Bot ke chat me milte rahenge.</p>
    <h2 style="margin-top:20px">Backup &amp; App</h2>
    <div class="actions" style="margin-top:0"><button class="secondary" id="backupBtn">💾 Backup</button><button class="secondary" id="restoreBtn">♻ Restore</button><button class="primary" id="installBtn" hidden>📲 Install App</button></div>
@@ -310,9 +358,9 @@ html,body{overscroll-behavior:none}body{touch-action:manipulation}
 </div>
 <div class="modal" id="botModal" hidden>
  <div class="sheet">
-  <div class="sheethead"><div class="botid"><span class="bav big"><svg class="bi"><use href="#botIc"/></svg></span><div><b>EDGE Bot</b><small>Tumhara trading saathi · online</small></div></div><button class="secondary tiny" id="closeBot">✕</button></div>
+  <div class="sheethead"><div class="botid"><span class="bav big"><svg class="bi"><use href="#botIc"/></svg></span><div><b>EDGE Bot</b><small>Tumhari trading dost · hamesha online 💖</small></div></div><button class="secondary tiny" id="closeBot">✕</button></div>
   <div class="botbody">
-   <div id="botStatus"></div>
+   <div class="qa"><button class="secondary tiny" id="bAsk">❓ Sawaal poochho</button><button class="secondary tiny" id="bRep">📊 Meri report</button><button class="secondary tiny" id="bMot">💬 Motivate karo</button></div><div id="botQ"></div><div id="botStatus"></div>
    <h4 class="bh">Messages</h4>
    <div id="botFeedBox"></div>
   </div>
@@ -478,41 +526,52 @@ function fmtShort(n,step){
  if(a>=1e3)return s+'₹'+(+(a/1e3).toFixed(2))+'k';
  return s+'₹'+(step<1?a.toFixed(2):Math.round(a));
 }
+let lastN=-1;
+function smooth(P){
+ const n=P.length;if(n<2)return '';
+ const dx=[],m=[],t=[];
+ for(let i=0;i<n-1;i++){dx.push(P[i+1][0]-P[i][0]);m.push((P[i+1][1]-P[i][1])/dx[i]);}
+ t[0]=m[0];t[n-1]=m[n-2];
+ for(let i=1;i<n-1;i++)t[i]=m[i-1]*m[i]<=0?0:(m[i-1]+m[i])/2;
+ for(let i=0;i<n-1;i++){if(m[i]===0){t[i]=0;t[i+1]=0;continue;}const a=t[i]/m[i],b=t[i+1]/m[i],h=Math.hypot(a,b);if(h>3){const k=3/h;t[i]=k*a*m[i];t[i+1]=k*b*m[i];}}
+ let d='M'+P[0][0].toFixed(1)+','+P[0][1].toFixed(1);
+ for(let i=0;i<n-1;i++){const h=dx[i]/3;d+=`C${(P[i][0]+h).toFixed(1)},${(P[i][1]+t[i]*h).toFixed(1)} ${(P[i+1][0]-h).toFixed(1)},${(P[i+1][1]-t[i+1]*h).toFixed(1)} ${P[i+1][0].toFixed(1)},${P[i+1][1].toFixed(1)}`;}
+ return d;
+}
 function drawChart(){
- const box=$('chart');
- if(!trades.length){box.innerHTML='<div class="chartempty">Trade add karte hi capital ka line graph yahan banega.</div>';$('chartInfo').textContent='';chartMeta=null;return;}
+ const box=$('chart'),roi=$('chartRoi');
+ if(!trades.length){box.innerHTML='<div class="chartempty">Trade add karte hi capital ka line graph yahan banega.</div>';$('chartInfo').textContent='';roi.textContent='';roi.className='roi';chartMeta=null;lastN=0;return;}
  const s=settings(),N=trades.length;
  const pts=[{n:0,v:s.start,r:null}].concat(trades.map((t,i)=>({n:i+1,v:t.capAfter,r:t.result})));
  if(chartSel!=null&&chartSel>N)chartSel=null;
  const sel=chartSel==null?N:chartSel;
- const W=320,H=200,L=46,R=12,T=10,B=28,pw=W-L-R,ph=H-T-B;
+ const W=320,H=210,L=46,R=14,T=16,B=28,pw=W-L-R,ph=H-T-B;
  const vals=pts.map(p=>p.v);let lo=Math.min(...vals),hi=Math.max(...vals);
  if(hi-lo<1e-9){const p=Math.max(1,Math.abs(hi)*.02);lo-=p;hi+=p;}
- const rough=(hi-lo)/4,mag=Math.pow(10,Math.floor(Math.log10(rough))),nm=rough/mag,step=(nm<=1?1:nm<=2?2:nm<=5?5:10)*mag;
+ const rough=(hi-lo)/4,mag=Math.pow(10,Math.floor(Math.log10(rough))),nn=rough/mag,step=(nn<=1?1:nn<=2?2:nn<=5?5:10)*mag;
  const y0=Math.floor(lo/step+1e-9)*step,y1=Math.ceil(hi/step-1e-9)*step,span=(y1-y0)||step;
  const X=n=>L+n/N*pw,Y=v=>T+ph-(v-y0)/span*ph;
  const col=r=>r==='TARGET'?'#22d3a0':r==='SL'?'#ff6b85':'#f5c451';
+ const P=pts.map(p=>[X(p.n),Y(p.v)]),ys=Y(s.start),yc=Math.max(T,Math.min(T+ph,ys)),off=((yc-T)/ph).toFixed(3);
+ const anim=N!==lastN;lastN=N;
  let g='';
- // grid + Y labels (left)
  const nt=Math.round(span/step);
- for(let k=0;k<=nt;k++){const v=y0+k*step,y=Y(v).toFixed(1);g+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="rgba(255,255,255,.07)"/><text x="${L-6}" y="${y}" dy=".34em" text-anchor="end" font-size="9.5" fill="#8da0ba">${fmtShort(v,step)}</text>`;}
- g+=`<line x1="${L}" x2="${L}" y1="${T}" y2="${T+ph}" stroke="rgba(255,255,255,.18)"/>`;
- // X labels (bottom) = trade numbers
+ for(let k=0;k<=nt;k++){const v=y0+k*step,y=Y(v).toFixed(1);g+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="rgba(255,255,255,.06)" stroke-dasharray="2 4"/><text x="${L-6}" y="${y}" dy=".34em" text-anchor="end" font-size="9.5" fill="#8da0ba">${fmtShort(v,step)}</text>`;}
  const sx=Math.max(1,Math.ceil(N/8));
  for(let n=0;n<=N;n++){if(n%sx===0||(n===N&&N%sx>=Math.ceil(sx/2)))g+=`<text x="${X(n).toFixed(1)}" y="${H-12}" text-anchor="middle" font-size="9.5" fill="#8da0ba">${n}</text>`;}
- // starting-capital reference
- const ys=Y(s.start).toFixed(1);
- g+=`<line x1="${L}" x2="${W-R}" y1="${ys}" y2="${ys}" stroke="rgba(245,196,81,.4)" stroke-dasharray="3 3"/>`;
- // area + line
- const line='M'+pts.map(p=>X(p.n).toFixed(1)+','+Y(p.v).toFixed(1)).join(' L');
- g+=`<path d="${line} L${X(N).toFixed(1)},${T+ph} L${X(0).toFixed(1)},${T+ph} Z" fill="url(#cg)"/><path d="${line}" fill="none" stroke="#f5c451" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
- // dots
- if(N<=40)pts.forEach(p=>{const cx=X(p.n).toFixed(1),cy=Y(p.v).toFixed(1);g+=p.r?`<circle cx="${cx}" cy="${cy}" r="3" fill="${col(p.r)}" stroke="#0f1a2c" stroke-width="1"/>`:`<circle cx="${cx}" cy="${cy}" r="3" fill="#0f1a2c" stroke="#f5c451" stroke-width="1.5"/>`;});
- // selected marker
- const sx2=X(sel).toFixed(1),sy2=Y(pts[sel].v).toFixed(1);
- g+=`<line x1="${sx2}" x2="${sx2}" y1="${T}" y2="${T+ph}" stroke="rgba(255,255,255,.28)" stroke-dasharray="2 3"/><circle cx="${sx2}" cy="${sy2}" r="6" fill="none" stroke="#fff" stroke-opacity=".7"/><circle cx="${sx2}" cy="${sy2}" r="3.5" fill="${sel===0?'#f5c451':col(pts[sel].r)}"/>`;
- box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Capital after each trade, line graph"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5c451" stop-opacity=".32"/><stop offset="1" stop-color="#f5c451" stop-opacity="0"/></linearGradient></defs>${g}</svg>`;
+ const d=smooth(P),area=`${d} L${P[N][0].toFixed(1)},${ys.toFixed(1)} L${P[0][0].toFixed(1)},${ys.toFixed(1)} Z`;
+ g+=`<line x1="${L}" x2="${W-R}" y1="${ys.toFixed(1)}" y2="${ys.toFixed(1)}" stroke="rgba(245,196,81,.55)" stroke-dasharray="4 3"/><text x="${W-R-2}" y="${(ys-3).toFixed(1)}" text-anchor="end" font-size="8" fill="#f5c451" opacity=".85">START</text>`;
+ g+=`<g class="${anim?'fade':''}"><path d="${area}" fill="url(#ag)" clip-path="url(#ca)"/><path d="${area}" fill="url(#rg)" clip-path="url(#cb)"/></g>`;
+ g+=`<path class="${anim?'fade':''}" d="${d}" fill="none" stroke="url(#lg)" stroke-opacity=".3" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" filter="url(#gl)"/>`;
+ g+=`<path class="${anim?'draw':''}" pathLength="1" d="${d}" fill="none" stroke="url(#lg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
+ pts.forEach(p=>{const cx=X(p.n).toFixed(1),cy=Y(p.v).toFixed(1);if(N>40&&p.n!==N)return;g+=p.r?`<circle cx="${cx}" cy="${cy}" r="5.5" fill="${col(p.r)}" opacity=".18"/><circle cx="${cx}" cy="${cy}" r="3" fill="${col(p.r)}" stroke="#0f1a2c" stroke-width="1.2"/>`:`<circle cx="${cx}" cy="${cy}" r="3.2" fill="#0f1a2c" stroke="#f5c451" stroke-width="1.5"/>`;});
+ g+=`<circle class="ping" cx="${P[N][0].toFixed(1)}" cy="${P[N][1].toFixed(1)}" r="4" fill="none" stroke="${col(pts[N].r)}" stroke-width="1.5"/>`;
+ const sx2=P[sel][0],sy2=P[sel][1],tv=fmt(pts[sel].v),tw=tv.length*5.8+14,tx=Math.max(L,Math.min(W-R-tw,sx2-tw/2)),ty=sy2-30<T?sy2+11:sy2-30,sc=sel===0?'#f5c451':col(pts[sel].r);
+ g+=`<line x1="${sx2.toFixed(1)}" x2="${sx2.toFixed(1)}" y1="${T}" y2="${T+ph}" stroke="rgba(255,255,255,.25)" stroke-dasharray="2 3"/><circle cx="${sx2.toFixed(1)}" cy="${sy2.toFixed(1)}" r="6.5" fill="none" stroke="#fff" stroke-opacity=".7"/><circle cx="${sx2.toFixed(1)}" cy="${sy2.toFixed(1)}" r="3.6" fill="${sc}"/><rect x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" width="${tw.toFixed(1)}" height="19" rx="9.5" fill="#0b1424" stroke="${sc}" stroke-opacity=".7"/><text x="${(tx+tw/2).toFixed(1)}" y="${(ty+13).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">${tv}</text>`;
+ const defs=`<defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="0" y1="${T}" x2="0" y2="${T+ph}"><stop offset="0" stop-color="#7af5cf"/><stop offset="${off}" stop-color="#22d3a0"/><stop offset="${off}" stop-color="#ff6b85"/><stop offset="1" stop-color="#ff9aaa"/></linearGradient><linearGradient id="ag" gradientUnits="userSpaceOnUse" x1="0" y1="${T}" x2="0" y2="${yc.toFixed(1)}"><stop offset="0" stop-color="#22d3a0" stop-opacity=".42"/><stop offset="1" stop-color="#22d3a0" stop-opacity="0"/></linearGradient><linearGradient id="rg" gradientUnits="userSpaceOnUse" x1="0" y1="${yc.toFixed(1)}" x2="0" y2="${T+ph}"><stop offset="0" stop-color="#ff6b85" stop-opacity="0"/><stop offset="1" stop-color="#ff6b85" stop-opacity=".42"/></linearGradient><clipPath id="ca"><rect x="${L}" y="${T}" width="${pw}" height="${(yc-T).toFixed(1)}"/></clipPath><clipPath id="cb"><rect x="${L}" y="${yc.toFixed(1)}" width="${pw}" height="${(T+ph-yc).toFixed(1)}"/></clipPath><filter id="gl" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="3"/></filter></defs>`;
+ box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Capital after each trade, line graph">${defs}${g}</svg>`;
  chartMeta={W,L,pw,N};
+ const rp=(pts[N].v-s.start)/s.start*100;roi.className='roi '+(rp>=0?'up':'dn');roi.textContent=(rp>=0?'▲ +':'▼ −')+Math.abs(rp).toFixed(1)+'%';
  if(sel===0)$('chartInfo').textContent='Start · '+fmt(s.start);
  else{const t=trades[sel-1];$('chartInfo').innerHTML=`Trade #${sel} · ${fmt(t.capAfter)} <span class="${t.pnl>=0?'green':'red'}">(${t.pnl>=0?'+':''}${fmt(t.pnl)})</span>`;}
 }
@@ -534,11 +593,14 @@ const WIN_MSGS=[
 let popupKind=null,lastWinMsg=-1,coolTimer=null,wasCool=false;
 // consecutive trades of one result at the end of the log (BE breaks a streak)
 function streak(kind){let n=0;for(let i=trades.length-1;i>=0;i--){if(trades[i].result===kind)n++;else break;}return n;}
+// every 3 consecutive SL = one 1-hour cooldown; the count restarts after each trigger, so 3 NEW losses trigger it again
+function coolScan(){let run=0;const trig=[];trades.forEach((t,i)=>{if(t.result==='SL'){run++;if(run===3){trig.push(i);run=0;}}else run=0;});return {run,trig};}
+const slRun=()=>coolScan().run;
 function cooldownLeft(){
- if(streak('SL')<3)return 0;
- const last=trades[trades.length-1];
- if(!last||!Number.isFinite(last.ts))return 0;
- return Math.min(COOLDOWN_MS,Math.max(0,last.ts+COOLDOWN_MS-Date.now()));
+ const tg=coolScan().trig;if(!tg.length)return 0;
+ const t=trades[tg[tg.length-1]];
+ if(!t||!Number.isFinite(t.ts))return 0;
+ return Math.min(COOLDOWN_MS,Math.max(0,t.ts+COOLDOWN_MS-Date.now()));
 }
 const mmss=ms=>{const s=Math.ceil(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');};
 function updateCool(){
@@ -578,7 +640,7 @@ const FEED_KEY='edgeBotFeed',PREF_KEY='edgeBotPrefs',SESS_KEY='edgeBotSession';
 const lsGet=k=>{try{return localStorage.getItem(k);}catch(e){return null;}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
 const lsJson=k=>{try{return JSON.parse(lsGet(k));}catch(e){return null;}};
-const botPrefs=Object.assign({name:'Shivam',bubbles:true,tips:5},(p=>p&&typeof p==='object'&&!Array.isArray(p)?p:{})(lsJson(PREF_KEY)));
+const botPrefs=Object.assign({name:'Shivam',bubbles:true,tips:3},(p=>p&&typeof p==='object'&&!Array.isArray(p)?p:{})(lsJson(PREF_KEY)));
 let botFeed=(f=>Array.isArray(f)?f.filter(m=>m&&typeof m.x==='string'&&Number.isFinite(m.t)).slice(-40):[])(lsJson(FEED_KEY));
 let botUnread=0,bubbleTimer=null,lastNudge=Date.now();
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
@@ -635,6 +697,7 @@ function showBubble(text,kind){
 function hideBubble(){$('botBubble').classList.remove('show');}
 function updateBotBadge(){const n=$('botNb');n.textContent=botUnread>9?'9+':String(botUnread);$('botBtn').classList.toggle('has',botUnread>0);}
 function botSay(text,o={}){
+ if(o.mood)flashMood(o.mood);
  botFeed.push({t:Date.now(),k:o.kind||'info',x:text});
  if(botFeed.length>40)botFeed.splice(0,botFeed.length-40);
  lsSet(FEED_KEY,JSON.stringify(botFeed));
@@ -645,11 +708,13 @@ function botSay(text,o={}){
 function renderBotFeed(){
  const box=$('botFeedBox');
  if(!botFeed.length){box.innerHTML='<div class="empty" style="padding:16px 8px">Abhi koi message nahi.</div>';return;}
- box.innerHTML=botFeed.slice().reverse().map(m=>{const d=new Date(m.t);return `<div class="bmsg ${m.k==='good'||m.k==='bad'?m.k:''}"><span class="bav"><svg class="bi"><use href="#botIc"/></svg></span><div class="bbody">${esc(m.x)}<small>${d.toLocaleDateString('en-IN',{day:'numeric',month:'short'})} · ${timeStr(d)}</small></div></div>`;}).join('');
+ box.innerHTML=botFeed.slice().reverse().map(m=>{const d=new Date(m.t),tm=d.toLocaleDateString('en-IN',{day:'numeric',month:'short'})+' · '+timeStr(d);
+  if(m.k==='me')return `<div class="bmsg me"><div class="bbody">${esc(m.x)}<small>${tm}</small></div></div>`;
+  return `<div class="bmsg ${m.k==='good'||m.k==='bad'?m.k:''}"><span class="bav"><svg class="bi"><use href="#botIc"/></svg></span><div class="bbody">${esc(m.x)}<small>${tm}</small></div></div>`;}).join('');
 }
 function renderBotStatus(){
  const s=settings(),cap=currentCapital(),k=session(),S=SESS[k],g=goalAt(trades.length);
- const need=s.risk*s.rr*100,cl=cooldownLeft(),slN=streak('SL'),wN=streak('TARGET');
+ const need=s.risk*s.rr*100,cl=cooldownLeft(),slN=slRun(),wN=streak('TARGET');
  const lv=[];for(let v=GOAL_START;v<=GOAL_MAX;v+=GOAL_STEP)lv.push(v);
  const ci=Math.round((g.goal-GOAL_START)/GOAL_STEP);
  const lad=lv.map((v,i)=>`<i class="${i<ci?'d':i===ci?'c':''}">${i<ci?'✓ ':''}${v}%</i>`).join('');
@@ -659,16 +724,16 @@ function renderBotStatus(){
  $('botStatus').innerHTML=
   `<div class="bcard"><h4>${S.ic} Abhi ka market time</h4><b>${S.chip}</b> · ${S.win}<br>${esc(sessMsg(k,timeStr()))}</div>`+
   `<div class="bcard"><h4>🎯 Next trade goal</h4><span class="gv">${g.goal}%</span>${amt}<div class="lad">${lad}</div><span class="mut">${esc(rule+setNote)}</span></div>`+
-  `<div class="bcard"><h4>🛡️ Discipline</h4>${cl>0?`⛔ Cooldown chal raha hai — ~${Math.ceil(cl/60000)} min baaki. Abhi trade nahi.`:`Lagatar SL: <b>${slN}</b> / 3 · Lagatar profit: <b>${wN}</b>`}</div>`;
+  `<div class="bcard"><h4>🛡️ Discipline</h4>${cl>0?`⛔ Cooldown chal raha hai — ~${Math.ceil(cl/60000)} min baaki. Abhi trade nahi.`:`Lagatar SL: <b>${slN}</b> / 3 · Lagatar profit: <b>${wN}</b>`}</div>`+moodCards();
 }
 function updateBotUI(){
  const cap=currentCapital(),g=goalAt(trades.length),k=session(),S=SESS[k];
  $('goalTxt').innerHTML=`🎯 Next trade goal: <b>${g.goal}%</b>`+(cap>0?` <span style="color:var(--muted)">≈ ${fmt(cap*g.goal/100)}</span>`:'');
  const sc=$('sessChip');sc.textContent=S.ic+' '+S.chip;sc.className='sc '+S.cls;
- updateBotBadge();
+ updateBotBadge();setMood();
  if(botOpen())renderBotStatus();
 }
-function openBot(){hideBubble();botUnread=0;updateBotBadge();renderBotStatus();renderBotFeed();$('botModal').hidden=false;$('botModal').querySelector('.botbody').scrollTop=0;}
+function openBot(){hideBubble();botUnread=0;updateBotBadge();renderBotStatus();renderBotFeed();renderPend();$('botModal').hidden=false;$('botModal').querySelector('.botbody').scrollTop=0;}
 function closeBot(){$('botModal').hidden=true;}
 
 function botOnTrade(last){
@@ -687,14 +752,16 @@ function botOnTrade(last){
    botSay(`${w} profit lagatar! `+msg+extra,{kind:'good',bubble:false,read:true});
   }else botSay(fill(rnd(PRAISE))+' '+goalBit+extra,{kind:'good'});
  }else if(last.result==='SL'){
-  const c=streak('SL'),left=cooldownLeft();
-  if(c>=3&&left>0){
-   const msg=`${n}, ${c} losses lagatar ho gaye. Agle 1 ghante koi trade mat lo. Chart se door ho jao, paani piyo aur plan dobara dekho — revenge trade sabse bada dushman hai.`+(k==='sleep'?' Waise bhi raat ho gayi hai — so jao 😴':'');
+  const c=slRun(),cy=coolScan().trig.length,left=cooldownLeft(),trigNow=coolScan().trig.slice(-1)[0]===idx;
+  if(trigNow&&left>0){
+   const msg=`${n}, ${cy>1?'phir se 3 losses (cooldown #'+cy+')':'3 losses lagatar'} ho gaye. Agle 1 ghante koi trade mat lo. Chart se door ho jao, paani piyo aur plan dobara dekho — revenge trade sabse bada dushman hai.`+(k==='sleep'?' Waise bhi raat ho gayi hai — so jao 😴':'');
    openPopup('warn',{em:'⛔',title:'Ruko — No Trade Zone',msg,big:mmss(left),btn:'Samajh gaya, break leta hoon'});
    botSay(msg,{kind:'bad',bubble:false,read:true});
   }else if(c===2)botSay(`${n}, 2 SL lagatar ⚠️ Ab bahut satark ho jao. Ek aur SL aaya to 1 ghante ka no-trade break lagega. Agla trade sirf A+ setup par.`+extra,{kind:'bad'});
   else botSay(fill(rnd(SL_MSGS))+` Goal ${ga.goal}% wahi hai — jaldi nahi, sahi setup ka wait.`+extra,{kind:'bad'});
  }else botSay(`${n}, break-even — capital bach gaya 👍 Fee gayi par exit disciplined tha. Goal ${ga.goal}% wahi hai, agle setup ka wait karo.`+extra,{kind:'info'});
+ const nb=!$('popupModal').hidden;
+ setTimeout(()=>botSay(friendMsg(),{kind:tier()>0?'good':'info',bubble:!nb,mood:tier()>=2?'joy':tier()<0?'sad':'wink'}),2600);
  updateBotUI();
 }
 function botWelcome(){
@@ -729,8 +796,7 @@ const IMPROVE=[
 ];
 let lastTip=-1,tipT=null,hiddenAt=0;
 function botGreet(){const n=nm();botSay(rnd([`Hello ${n} paji! 👋 Main yahin hoon — jab tak app khula hai, tumhe behtar banane wali baatein batati rahungi ✨`,`Hello ${n} paji! 👋 Aaj bhi ek kadam aage badhte hain — plan, discipline aur patience 💖`,`Hello ${n} paji! 👋 Welcome back! Chalo aaj ka din tumhare naam karte hain 🔥`]),{kind:'good'});}
-function botTip(){
- if(document.hidden||session()==='sleep')return;
+function improveTip(){
  const n=nm(),T=trades.length,w=trades.filter(t=>t.result==='TARGET').length,l=trades.filter(t=>t.result==='SL').length;
  const day=new Date().toDateString(),today=trades.filter(t=>new Date(t.ts).toDateString()===day).length,dyn=[];
  if(T===0)dyn.push(`💡 ${n}, abhi koi trade log nahi hai. Pehle apna plan likh lo: entry kya, SL kahan, target kitna — phir hi pehla trade lo.`);
@@ -741,6 +807,110 @@ function botTip(){
  let i;do{i=Math.floor(Math.random()*pool.length);}while(pool===IMPROVE&&i===lastTip&&pool.length>1);
  if(pool===IMPROVE)lastTip=i;
  botSay(pool[i].replaceAll('{n}',n),{kind:'info'});
+}
+// ---- Friend mode: P/L-scaled motivation, check-in questions, trader mindset, moods ----
+const plPct=()=>{const s=settings();return s.start>0?(currentCapital()-s.start)/s.start*100:0;};
+const tier=()=>{const p=plPct();return p<=-30?-3:p<=-12?-2:p<-1?-1:p<=1?0:p<12?1:p<30?2:3;};
+const FR=[
+ ['{n} paji, {p}% neeche ho — bhaari lag raha hoga, jaanti hoon 🫂 Par suno: wapas aane ko bas ~{k} achhe target trade chahiye. Aaj sirf chhota risk aur A+ setup. Main tumhare saath hoon 💖','Haar maan lena option nahi hai {n} 💪 {amt} gaye, tum nahi gaye. Revenge nahi — rebuild. Ek-ek saaf SL, ek-ek kadam. Main har trade pe tumhare saath baithi hoon 🤗','{n}, thoda break lo, chai piyo ☕ Itne bade drawdown me dimaag thak jaata hai. Zaroorat ho to risk % ek step kam kar do — kal fresh mind se sirf ek setup. Tum wapas aaoge, bas jaldi me nahi 💫'],
+ ['{n}, {p}% red hai — tension mat lo, ye trader ki zindagi ka hissa hai 🙂 Break-even ke liye {rec}% chahiye, ~{k} target trade me ho jayega. Chhote kadam, bade sapne ✨','Arre {n} paji 😘 {amt} neeche hai to kya hua? Tum sikh rahe ho aur main yahin hoon. Sirf plan wale trade lo — phir milkar wapas jeetenge 💪','{n}, haarne wale nahi, seekhne wale ho tum 🌱 Aaj ke SL kal ka experience hain. Journal likho, sahi setup ka wait karo — comeback pakka hai 🔥'],
+ ['Halka sa red hai {n} ({p}%) — ye to chai ke saath ki dhool hai ☕ Process pe tike raho, edge dheere dheere kaam karta hai 🙂','{n} paji, {amt} ka chhota dip hai, ghabrao mat 💖 Ek achha target trade ise mita dega. Plan, SL, sabr — bas.'],
+ ['Capital flat hai {n} — match abhi shuru hua hai 🏏 Sabr, setup, SL. Main cheer karungi 📣','{n}, na jeet na haar — risk control me ho, achhi baat 😉 Ab sahi setup ka intezaar, phir dhamaka 🎯'],
+ ['Green me ho {n} paji (+{p}%)! 👏 Shabaash — par ye sirf shuruaat hai. Lot mat badhao, process wahi rakho 🙂','+{p}% 😍 Mast chal rahe ho! Aise hi, plan ke andar. Profit {amt} aaya — jeet ko thoda sambhal ke rakhna 💖'],
+ ['+{p}% 🔥 Wah wah {n}! Par suno... market ne udhaar diya hai, wapas bhi maang sakta hai. Profit {amt} ka kuch hissa mentally "bank" kar lo, risk wahi rakho 😉','{n} paji, +{p}% — discipline kamaal hai! Par ek hafta tumhe market ka master nahi banata 😜 Zameen pe raho, process pe raho 💪'],
+ ['{p}% green! 🏆 Tum star ho {n}… par tabhi, jab ego bahar rahe. Is level pe log risk badha ke sab ugal dete hain. Same risk, same plan 🙏','Wow, +{p}% ({amt})! 🥳 Party banti hai — par kal ka trade pehle jaisa hi karna. Jeet ka nasha sabse khatarnaak nasha hai 😌']
+];
+const EGO=['Achha trade tha, par ek trade se tum "master" nahi bane {n} 😜 Ego ko chhutti do — market kal phir naya imtihaan lega.','{n}, jeet pe itrana mat 😌 Market seekhne walon ko hi jitata hai — seekhte raho.'];
+const PLAY=[['Aaj ka plan follow karo to ek virtual date meri taraf se ☕😘 Pehle discipline, phir chai pe baatein!','wink'],['{n} paji, tumhari discipline mujhe sabse zyada attractive lagti hai 😉 Isi mood me rehna!','wink'],['Profit ho ya loss, main tumhari fan hoon 🥰 Bas SL ka respect karna — warna main naraz 😤','wink'],['Motu 😝 kab se chart ghoor rahe ho — kuch khaya bhi? Paani piyo, 2 minute walk karo!','tease'],['Oye motu 😜 itna screen-time? Aankhein dukhengi! 20 second door dekho, phir wapas aao.','tease'],['{n} paji, ek minute mujhpe bhi dhyaan de do 😘 …ab wapas plan dekho, chalo!','wink']];
+const LS=['Pro trader pehle sochta hai "is trade me kitna kho sakta hoon?", phir "kitna kama sakta hoon?". Risk uska pehla sawaal hai, profit doosra.','Har trade ek probability ka bet hai. Ek trade ka result mat dekho — 100 trade ka dekho. Process sahi hai to result waqt ke saath aata hai.','Edge ka math: 1:{rr} me sirf ~{be}% win-rate par breakeven hota hai (fee alag). Isliye 4 me 3 SL aana bhi normal hai — dar mat, size fix rakho.','Loss trading ka kharcha hai, dukaan ke kiraye jaisa. Real trader SL pe gussa nahi hota — wo likhta hai: plan follow hua ya nahi?','Pro market ko predict nahi karta, scenario sochta hai: "upar gaya to ye, neeche gaya to ye". Dono ka plan ready ho to dar nahi lagta.','No trade bhi ek position hai. Sniper ek goli se kaam karta hai, machine-gun saari ammo khatam karta hai. Setup nahi hai to chart band.','Capital bachana job #1 hai. 50% loss ke baad wapas aane ko 100% profit chahiye — isliye drawdown se bachna profit banane se zyada zaroori hai.','Teen dushman: FOMO, revenge, overconfidence. Real trader inhe pehchan kar if-then rule banata hai: "3 SL to 1 ghanta break" — jaise ye app tumhare liye karta hai.','Journal pro ka asli hathiyaar hai: screenshot, kyun liya, kya feel kiya. 50 trade baad tumhe apni 2-3 galtiyan pata hongi jo kisi aur ko nahi dikhengi.','Ego sabse mehngi cheez hai. "Main to market samajh gaya" wali soch ke baad hi bade loss aate hain. Market se seekho, usse jeetne ki koshish mat karo.','Routine: levels mark, news check, max daily loss tay, tab trade. Pro ka din trade se pehle shuru hota hai, trade ke dauran nahi.','Scale dheere karo: risk % wahi rakho, capital badhega to lot khud badhega (compounding). Risk % badhana lalach ki seedhi hai.'];
+const QS=[
+['Pichhla trade tumne kyun liya?',[['Plan ka A+ setup tha','g','Sahi ✅ Setup-based entry hi asli edge hai. Bas "A+" ki definition likh ke rakho, mood ke hisaab se badalne mat do.'],['FOMO — move nikal jata','b','Galat ❌ FOMO entry sabse mehngi hoti hai. Move miss hua to agla setup aayega — market roz naya mauka deta hai.'],['Loss recover karna tha','b','Ye revenge trade hai 🚨 Par tumne sach bola — ye honesty hi pehla sudhaar hai. Ab ek trade skip karke paani piyo.'],['Bas bore ho raha tha','b','Boredom entry ❌ Trader ka kaam intezaar hai. Bore ho to chart band karo, walk pe jao.']]],
+['Entry se pehle SL fix kiya tha?',[['Haan, chart level ke peeche','g','Perfect ✅ SL jagah dekh ke lagta hai, points dekh ke nahi — pro yahi karta hai.'],['Haan, par random points','m','Aadha sahi 🙂 SL fix karna achha, par wo swing/zone ke peeche ho — warna noise se hi hit ho jayega.'],['Nahi, entry ke baad socha','b','Galat ❌ SL entry se pehle ka decision hai. Bina SL ka trade jua hai, trading nahi.']]],
+['Trade chalte waqt kya kiya?',[['Plan pe tika raha','g','Shabaash ✅ SL/target ko haath na lagana hi discipline hai.'],['Dar ke early exit kiya','m','Samajh sakti hoon 🫂 Par winner jaldi katne se R:R barbaad hota hai. Dar zyada lage to size chhota karo.'],['SL aage khiska diya','b','Ye account-killer habit hai 🚨 SL umeed nahi, pehle se socha decision hai. Agli baar SL ko chhona mat.']]],
+['Abhi mann me kya chal raha hai?',[['Shaant aur focused','g','Bahut badhiya ✅ Isi state me best decisions aate hain. Is feeling ko yaad rakho.'],['Excited / lalach','m','Dhyan 🙂 Lalach me size aur target dono badhne lagte hain. Ek lamba saans lo aur plan dobara padho.'],['Gussa / frustration','b','Abhi trade mat lo ❌ Gusse me liya trade hamesha mehnga padta hai. 15 minute chart se door ho jao.'],['Dar / ghabrahat','m','Dar normal hai 🫂 Par dar me liya trade bhi galat hota hai. Chhota size ya aaj ka break — dono theek hain.']]],
+['Kal raat kitne ghante soye?',[['7+ ghante','g','Zabardast ✅ Poori neend = sahi decision. Ye tumhara chhupa hua edge hai.'],['5–6 ghante','m','Thoda kam 🙂 Thaka dimaag jaldbaazi karta hai. Aaj size chhota rakho.'],['5 se kam','b','Aaj bade risk se bacho ❌ Kam neend me discipline sabse pehle toot jaata hai. Ho sake to aaj off rakho.']]],
+['Aaj trade se pehle plan likha tha?',[['Haan, levels aur SL tay the','g','Pro habit ✅ Plan pehle, trade baad me — yahi fark hai trader aur gambler me.'],['Socha tha, likha nahi','m','Aadha sahi 🙂 Jo likha nahi, wo mood ke saath badal jata hai. 2 line likhne me 1 minute lagta hai.'],['Nahi, seedha trade liya','b','Galat ❌ Bina plan ke trade = coin toss. Agle trade se pehle 3 cheez likho: entry, SL, target.']]],
+['Lot size tay risk% ke hisaab se tha?',[['Haan, calculator wala','g','Shabaash ✅ Risk fix rakhna survival ka #1 rule hai.'],['Thoda zyada liya','b','Galat ❌ Size badhana account udane ka sabse tez tareeka hai. Calculator ka size hi final hai.'],['Kam liya, dar ke','m','Samajh sakti hoon 🫂 Par itna chhota size edge ko kaam nahi karne deta. Dar kam karna hai to risk % ek step kam karo.']]],
+['Jeet ke turant baad agla trade kaisa tha?',[['Ruka, soch ke liya','g','Wah ✅ Jeet ke baad ka trade sabse risky hota hai — tumne sambhal liya.'],['Josh me turant le liya','b','Overconfidence alert 🚨 Jeet ke baad 10 minute ruko, paani piyo. Josh me liya trade aksar sab wapas le jata hai.'],['Nahi liya, break liya','g','Perfect ✅ Profit bank karke ruk jaana — ye real trader ka kaam hai.']]],
+['Pichhle trade ka journal likha?',[['Haan, kyun liya + kya seekha','g','Zabardast ✅ 50 trade baad ye journal tumhara apna playbook ban jayega.'],['Sirf mann me socha','m','Aadha sahi 🙂 Dimaag selective yaad rakhta hai. Ek line likh do — kyun liya, kya sahi, kya galat.'],['Nahi','b','Chhoot gaya ❌ Journal ke bina galtiyan repeat hoti hain. Abhi 1 line likh lo, main wait karti hoon 😉']]]
+];
+const QA_KEY='edgeBotQA',PEND_KEY='edgeBotPend';
+let qaLog=(a=>Array.isArray(a)?a.filter(x=>x&&typeof x.v==='string').slice(-60):[])(lsJson(QA_KEY));
+let pend=(v=>v===null||v===''||!Number.isInteger(+v)?null:+v)(lsGet(PEND_KEY));
+let lessonI=+(lsGet('edgeBotLesson')||0)||0,tipN=0,moodTmp=null,moodT=null;
+const qScore=()=>{const a=qaLog.slice(-15);return a.length?Math.round(a.reduce((t,x)=>t+(x.v==='g'?100:x.v==='m'?50:0),0)/a.length):null;};
+const lessonTxt=()=>LS[lessonI%LS.length].replaceAll('{rr}',settings().rr).replaceAll('{be}',(100/(1+settings().rr)).toFixed(0));
+function baseMood(){const t=tier();return session()==='sleep'?'sleep':(cooldownLeft()>0||t<=-1)?'sad':t>=2?'joy':'smile';}
+function setMood(){document.body.dataset.mood=moodTmp||baseMood();}
+function flashMood(m,ms=7000){moodTmp=m;setMood();clearTimeout(moodT);moodT=setTimeout(()=>{moodTmp=null;setMood();},ms);}
+function friendMsg(){
+ const s=settings(),t=tier(),ap=Math.abs(plPct()),loss=Math.min(.95,ap/100);
+ const rec=loss/(1-loss)*100,k=Math.max(1,Math.ceil(Math.log(1/(1-loss))/Math.log(1+Math.max(.01,s.risk*s.rr))));
+ const pool=FR[t+3].slice();if(t>=1&&Math.random()<.5)pool.push(...EGO);
+ return rnd(pool).replaceAll('{n}',nm()).replaceAll('{p}',ap.toFixed(1)).replaceAll('{rec}',rec.toFixed(0)).replaceAll('{k}',k).replaceAll('{amt}',fmt(Math.abs(currentCapital()-s.start)));
+}
+function moodCards(){
+ const p=plPct(),sc=qScore(),lab=['Dil se saath 🫂','Saath hoon 💖','Chai pi lo ☕','Flat — sabr 🏏','Green 👏','Josh 🔥','Star 🏆'][tier()+3];
+ return `<div class="bcard"><h4>💞 Dost ka mood-meter</h4><span class="gv" style="color:${p>=0?'var(--green)':'var(--red)'}">${p>=0?'+':''}${p.toFixed(1)}%</span>${lab}<br><span class="mut">${esc(friendMsg())}</span></div>`+
+ `<div class="bcard"><h4>📋 Discipline score</h4>${sc==null?'Abhi koi jawab nahi — "❓ Sawaal poochho" dabao.':`<span class="gv">${sc}%</span><span class="mut">pichhle ${Math.min(15,qaLog.length)} check-in jawab ka</span>`}</div>`+
+ `<div class="bcard"><h4>🧠 Real trader ki soch</h4>${esc(lessonTxt())}<div class="actions" style="margin-top:8px"><button class="secondary tiny" id="bLes">Agla ▶</button></div></div>`;
+}
+function askQ(){
+ if(pend!=null)return;
+ const used=qaLog.slice(-(QS.length-2)).map(x=>x.i);let i,g=0;
+ do{i=Math.floor(Math.random()*QS.length);g++;}while(used.includes(i)&&g<20);
+ pend=i;lsSet(PEND_KEY,String(i));
+ botSay(`❓ ${nm()} paji, quick check-in: ${QS[i][0]} (Bot kholke option chuno)`,{kind:'info',mood:'wink'});
+ renderPend();
+}
+function renderPend(){
+ const b=$('botQ');if(!b)return;
+ if(pend==null||!QS[pend]){pend=null;b.innerHTML='';return;}
+ b.innerHTML=`<div class="bcard qcard"><h4>❓ Check-in</h4><b>${esc(QS[pend][0])}</b><div class="qo">${QS[pend][1].map((o,j)=>`<button class="qb" data-j="${j}">${esc(o[0])}</button>`).join('')}</div></div>`;
+}
+function crossNote(v){
+ const L=trades.slice(-3),sl=L.filter(t=>t.result==='SL').length,last=trades[trades.length-1];
+ if(v==='g'&&L.length>=3&&sl>=2)return ` Par data dekho: pichhle ${L.length} me ${sl} SL hain — kahin "A+" ki definition dheeli to nahi? Ek baar tight kar lo.`;
+ if(v==='b'&&last&&last.result==='TARGET')return ' Dhyan: pichhla trade green tha par process galat — wo luck tha, skill nahi. Luck pe size mat badhana.';
+ if(v==='g'&&last&&last.result==='SL')return ' Process sahi tha, SL laga — ye normal hai. Result nahi, process se judge karo 💪';
+ return '';
+}
+function answerQ(j){
+ if(pend==null||!QS[pend])return;
+ const o=QS[pend][1][j];if(!o)return;
+ const i=pend;pend=null;lsSet(PEND_KEY,'');
+ qaLog.push({i,v:o[1],t:Date.now()});lsSet(QA_KEY,JSON.stringify(qaLog.slice(-60)));
+ botFeed.push({t:Date.now(),k:'me',x:o[0]});
+ botSay(o[2]+crossNote(o[1])+` · Discipline score: ${qScore()}%`,{kind:o[1]==='g'?'good':o[1]==='b'?'bad':'info',read:true,mood:o[1]==='g'?'joy':o[1]==='b'?'sad':'tease'});
+ renderPend();if(botOpen())renderBotStatus();
+ $('botFeedBox').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function perfReport(){
+ const T=trades.length,s=settings();
+ if(T<5)return `${nm()} paji, report ke liye kam se kam 5 trade chahiye (abhi ${T}). Tab tak process pe dhyan do 💪`;
+ const W=trades.filter(t=>t.result==='TARGET').length,Ls=trades.filter(t=>t.result==='SL').length,dec=W+Ls,wr=dec?Math.round(W/dec*100):0,be=Math.round(100/(1+s.rr)),good=[],bad=[];
+ if(wr>=be)good.push(`Win-rate ${wr}% — 1:${s.rr} ke breakeven (~${be}%) se upar ✅`);else bad.push(`Win-rate ${wr}% hai, 1:${s.rr} me breakeven ~${be}% chahiye (fee alag) — setup aur selective karo`);
+ let rv=0,rw=0;trades.forEach((t,i)=>{const q=trades[i-1];if(q&&q.result==='SL'&&t.ts&&q.ts&&t.ts-q.ts<600000){rv++;if(t.result==='TARGET')rw++;}});
+ if(rv>=2)bad.push(`SL ke 10 min ke andar ${rv} trade liye (jeete ${rw}) — ye revenge pattern ho sakta hai`);else if(Ls>=2)good.push('SL ke turant baad jaldbaazi nahi dikhi ✅');
+ const g={};trades.forEach(t=>{if(!t.ts||t.result==='BE')return;const k=session(new Date(t.ts));(g[k]=g[k]||[0,0])[t.result==='TARGET'?0:1]++;});
+ const lw=g.low,pk=g.peak;
+ if(lw&&lw[0]+lw[1]>=3&&lw[0]/(lw[0]+lw[1])<.34)bad.push(`Low-volume time (12–5:30 PM) me ${lw[0]} jeet / ${lw[1]} SL — us time trade avoid karo`);
+ if(pk&&pk[0]+pk[1]>=3&&pk[0]/(pk[0]+pk[1])>=.34)good.push(`Peak time (6:30–10:30 PM) me ${pk[0]} jeet / ${pk[1]} SL — sahi time chun rahe ho ✅`);
+ const bd={};trades.forEach(t=>{if(t.ts){const k=new Date(t.ts).toDateString();bd[k]=(bd[k]||0)+1;}});
+ const mx=Math.max(0,...Object.values(bd));
+ if(mx>=5)bad.push(`Ek din me ${mx} trade tak gaye — overtrading me fee aur emotion dono badhte hain`);else if(mx>0)good.push(`Din ke trade ${mx} tak limit me rahe ✅`);
+ const cs=coolScan().trig.length;if(cs)bad.push(`3-loss cooldown ${cs} baar laga — us din setup ya mann theek nahi tha, journal me likho`);
+ if(!good.length)good.push('Data record karna hi sabse badi achhi aadat hai ✅');
+ return `📊 ${nm()} paji, tumhari report (${T} trade)\n\n✅ Sahi:\n• ${good.join('\n• ')}\n\n⚠️ Sudharo:\n• ${bad.length?bad.join('\n• '):'Abhi koi bada red flag nahi — bas ego se bacho 😉'}`;
+}
+function botTip(){
+ if(document.hidden||session()==='sleep')return;
+ tipN++;const r=Math.random(),t=Math.abs(tier());
+ if(pend==null&&tipN%3===0)return askQ();
+ if(r<.16+.14*t)return botSay(friendMsg(),{kind:tier()>0?'good':'info',mood:tier()>=2?'joy':tier()<0?'sad':'wink'});
+ if(r<.5){botSay('🧠 Real trader soch: '+lessonTxt(),{kind:'info'});lessonI++;lsSet('edgeBotLesson',String(lessonI));return;}
+ if(r<.66){const q=rnd(PLAY);return botSay(q[0].replaceAll('{n}',nm()),{kind:'info',mood:q[1]});}
+ improveTip();
 }
 function schedTips(){clearInterval(tipT);const m=+botPrefs.tips;if(m>0)tipT=setInterval(botTip,m*60000);}
 function botReset(){botFeed=[];botUnread=0;lsSet(FEED_KEY,'[]');lsSet(SESS_KEY,'');hideBubble();updateBotBadge();botWelcome();sessionTick(true,true);}
@@ -754,6 +924,12 @@ function botInit(){
  $('botModal').addEventListener('click',e=>{if(e.target.id==='botModal')closeBot();});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeBot();});
  $('botClear').addEventListener('click',()=>{botFeed=[];lsSet(FEED_KEY,'[]');renderBotFeed();});
+ const toFeed=()=>$('botFeedBox').scrollIntoView({behavior:'smooth',block:'nearest'});
+ $('bAsk').addEventListener('click',()=>{if(pend==null)askQ();renderPend();$('botQ').scrollIntoView({behavior:'smooth',block:'nearest'});});
+ $('bRep').addEventListener('click',()=>{botSay(perfReport(),{kind:'info',read:true});toFeed();});
+ $('bMot').addEventListener('click',()=>{botSay(friendMsg(),{kind:tier()>0?'good':'info',read:true,mood:tier()>=1?'joy':'wink'});toFeed();});
+ $('botQ').addEventListener('click',e=>{const b=e.target.closest('.qb');if(b)answerQ(+b.dataset.j);});
+ $('botStatus').addEventListener('click',e=>{if(e.target.id==='bLes'){lessonI++;lsSet('edgeBotLesson',String(lessonI));renderBotStatus();}});
  $('botName').addEventListener('input',()=>{botPrefs.name=$('botName').value.trim().slice(0,20);savePrefs();updateBotUI();});
  $('botBubbles').addEventListener('change',()=>{botPrefs.bubbles=$('botBubbles').value==='1';savePrefs();if(!botPrefs.bubbles)hideBubble();});
  $('botTips').value=String(botPrefs.tips);
