@@ -211,6 +211,8 @@ body[data-mood=sleep]{--eL:0;--eR:0;--eC:1;--zz:1;--ht:0}
 .yn button.y.on{background:rgba(34,211,160,.2);color:#6ff0c8;box-shadow:inset 0 0 0 1.5px rgba(34,211,160,.6)}.yn button.n.on{background:rgba(255,107,133,.18);color:#ff9aaa;box-shadow:inset 0 0 0 1.5px rgba(255,107,133,.6)}
 .pchips{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:8px}.pchips b{font-size:10.5px;color:var(--muted);text-transform:uppercase}.pchips i{font-style:normal;font-size:11px;font-weight:750;padding:3px 8px;border-radius:99px;background:rgba(255,255,255,.07);color:var(--muted)}.pchips i.y{background:rgba(34,211,160,.16);color:#6ff0c8}.pchips i.n{background:rgba(255,107,133,.14);color:#ff9aaa}
 .legend{text-align:center;font-size:11px;color:var(--muted);margin-top:3px}
+.vbtn{flex:none;width:38px;height:38px;padding:0;border-radius:50%;font-size:17px;background:rgba(255,255,255,.09);border:1px solid var(--line)}.vbtn.off{opacity:.55}
+@media(max-height:720px){.vbtn{width:34px;height:34px}}
 </style>
 </head>
 <body>
@@ -260,6 +262,7 @@ body[data-mood=sleep]{--eL:0;--eR:0;--eC:1;--zz:1;--ht:0}
   <div class="logo">E</div>
   <div class="ttl"><div class="brand">EDGE CAPITAL</div><div class="sub">Gold trade journal · Capital planner</div></div>
   <span class="pill">OFFLINE</span>
+  <button class="vbtn" id="voiceBtn" type="button" aria-label="Bot ki awaaz on/off">🔊</button>
   <button class="botbtn" id="botBtn" type="button" aria-label="EDGE Bot kholo"><svg class="bi"><use href="#botIc"/></svg><i class="on"></i><i class="nb" id="botNb">1</i></button>
  </header>
 
@@ -354,6 +357,10 @@ body[data-mood=sleep]{--eL:0;--eR:0;--eC:1;--zz:1;--ht:0}
     <div class="f"><label>Bot bubble messages</label><select id="botBubbles"><option value="1">On</option><option value="0">Off</option></select></div>
    </div>
    <div class="row r2" style="margin:10px 0 0"><div class="f"><label>Bot kitni der me bole (app khula ho tab)</label><select id="botTips"><option value="fast">Har 10–12 sec</option><option value="mid">Har 30 sec</option><option value="slow">Har 1 min</option><option value="off">Band (sirf trade ke baad)</option></select></div><div class="f"></div></div>
+   <div class="row r2" style="margin:10px 0 0"><div class="f"><label>Bot ki awaaz</label><select id="botVoice"><option value="1">On 🔊</option><option value="0">Off 🔇</option></select></div><div class="f"><label>Pyaar wale naam (Janu, Darling…)</label><select id="botPet"><option value="1">On</option><option value="0">Off</option></select></div></div>
+   <div class="row r2" style="margin:10px 0 0"><div class="f"><label>Awaaz chuno</label><select id="botVoiceSel"><option value="">Auto (pyari ladki ki awaaz)</option></select></div><div class="f"><label>Awaaz ka andaaz</label><select id="botVStyle"><option value="cute">Pyari 💖</option><option value="soft">Soft &amp; dheemi 🌸</option><option value="normal">Normal</option><option value="fast">Tez ⚡</option></select></div></div>
+   <div class="actions" style="margin-top:10px"><button class="secondary tiny" id="botVoiceTest" type="button">▶ Awaaz sunao</button></div>
+   <p class="note">Awaaz ki list tumhare phone me installed voices se aati hai. Kuch phones (khaas kar Android ki online voices) pitch badalne ko nahi maante — tab andaaz ka farak kam sunai dega; behtar female voice ke liye phone ki Settings → Text-to-speech me Hindi / English (India) voice download kar lo.</p>
    <p class="note">Bot sirf tab bolta hai jab app khula ho (phone notification nahi bhejta). Har message kam se kam 8 sec dikhta hai, phir hide ho jata hai — bot kholne ki zaroorat nahi. Bubble par tap karoge to pichhle messages bhi bot ke chat me milenge. Time aapke phone ki clock se dekhta hai. Bubble Off karne par bhi 3-loss warning aur messages Bot ke chat me milte rahenge.</p>
    <h2 style="margin-top:20px">Backup &amp; App</h2>
    <div class="actions" style="margin-top:0"><button class="secondary" id="backupBtn">💾 Backup</button><button class="secondary" id="restoreBtn">♻ Restore</button><button class="primary" id="installBtn" hidden>📲 Install App</button></div>
@@ -391,7 +398,7 @@ body[data-mood=sleep]{--eL:0;--eR:0;--eC:1;--zz:1;--ht:0}
 </div>
 <div class="modal" id="botModal" hidden>
  <div class="sheet">
-  <div class="sheethead"><div class="botid"><span class="bav big"><svg class="bi"><use href="#botIc"/></svg></span><div><b>EDGE Bot</b><small>Tumhari trading dost · hamesha online 💖</small></div></div><button class="secondary tiny" id="closeBot">✕</button></div>
+  <div class="sheethead"><div class="botid"><span class="bav big"><svg class="bi"><use href="#botIc"/></svg></span><div><b>EDGE Bot</b><small>Tumhari trading dost · hamesha online 💖</small></div></div><span style="display:flex;gap:6px"><button class="secondary tiny" id="voiceBtn2" type="button" aria-label="Bot ki awaaz on/off">🔊</button><button class="secondary tiny" id="closeBot">✕</button></span></div>
   <div class="botbody">
    <div class="qa"><button class="secondary tiny" id="bAsk">❓ Sawaal poochho</button><button class="secondary tiny" id="bRep">📊 Meri report</button><button class="secondary tiny" id="bMot">💬 Motivate karo</button></div><div id="botQ"></div><div id="botStatus"></div>
    <h4 class="bh">Messages</h4>
@@ -682,7 +689,7 @@ const FEED_KEY='edgeBotFeed',PREF_KEY='edgeBotPrefs',SESS_KEY='edgeBotSession',S
 const lsGet=k=>{try{return localStorage.getItem(k);}catch(e){return null;}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
 const lsJson=k=>{try{return JSON.parse(lsGet(k));}catch(e){return null;}};
-const botPrefs=Object.assign({name:'Shivam',bubbles:true,pace:'fast'},(p=>p&&typeof p==='object'&&!Array.isArray(p)?p:{})(lsJson(PREF_KEY)));
+const botPrefs=Object.assign({name:'Shivam',bubbles:true,pace:'fast',voice:true,pet:true,vname:'',vstyle:'cute'},(p=>p&&typeof p==='object'&&!Array.isArray(p)?p:{})(lsJson(PREF_KEY)));
 if(!['fast','mid','slow','off'].includes(botPrefs.pace))botPrefs.pace='fast';
 const FEED_MAX=70,AMB_MAX=14;
 let botFeed=(f=>Array.isArray(f)?f.filter(m=>m&&typeof m.x==='string'&&Number.isFinite(m.t)).slice(-FEED_MAX):[])(lsJson(FEED_KEY));
@@ -900,7 +907,7 @@ function bubTick(){
  if(BUB.q.length&&(now>=BUB.nextAt||BUB.q.some(m=>m.pri))){if(bubNextFromQ())return;}
  if(now>=BUB.nextAt&&PACE[botPrefs.pace]){
   const m=ambient();
-  if(m){feedAdd({t:Date.now(),k:m.kind||'info',x:m.text,a:1});if(botOpen())renderBotFeed();bubShow(m);}
+  if(m){m.text=lovify(m.text);botSpeak(m.text,false);feedAdd({t:Date.now(),k:m.kind||'info',x:m.text,a:1});if(botOpen())renderBotFeed();bubShow(m);}
   else BUB.nextAt=now+3000;
  }
 }
@@ -913,7 +920,7 @@ function feedAdd(it){
  lsSet(FEED_KEY,JSON.stringify(botFeed));
 }
 function updateBotBadge(){const n=$('botNb');n.textContent=botUnread>9?'9+':String(botUnread);$('botBtn').classList.toggle('has',botUnread>0);}
-function botSay(text,o={}){
+function botSay(text,o={}){text=lovify(text);botSpeak(text,!o.amb);
  feedAdd({t:Date.now(),k:o.kind||'info',x:text,a:o.amb?1:0});
  if(botOpen()){if(o.mood)flashMood(o.mood);renderBotFeed();return;}
  if(!o.read&&!o.amb){botUnread++;updateBotBadge();}
@@ -1448,7 +1455,13 @@ function botReset(){botFeed=[];botUnread=0;BUB.q.length=0;lsSet(FEED_KEY,'[]');l
 function botGreet(){botSay(pick('greet',GREETS).replaceAll('{n}',nm()),{kind:'good'});}
 const CHIPS=['Abhi trade lun?','Mera next goal?','SL lag gaya, ab?','Lot kitna rakhun?','Meri report','Dar lag raha hai','Neend nahi aa rahi','Aaj kab band karun?'];
 function botInit(){
- $('botName').value=botPrefs.name;$('botBubbles').value=botPrefs.bubbles?'1':'0';
+ $('botName').value=botPrefs.name;$('botBubbles').value=botPrefs.bubbles?'1':'0';$('botPet').value=botPrefs.pet?'1':'0';voiceUI();$('botVStyle').value=VSTYLE[botPrefs.vstyle]?botPrefs.vstyle:'cute';fillVoices();
+ $('voiceBtn').addEventListener('click',()=>setVoice(!botPrefs.voice));$('voiceBtn2').addEventListener('click',()=>setVoice(!botPrefs.voice));
+ $('botVoice').addEventListener('change',()=>setVoice($('botVoice').value==='1'));
+ $('botPet').addEventListener('change',()=>{botPrefs.pet=$('botPet').value==='1';savePrefs();});
+ $('botVoiceSel').addEventListener('change',()=>{botPrefs.vname=$('botVoiceSel').value;savePrefs();voiceTest();});
+ $('botVStyle').addEventListener('change',()=>{botPrefs.vstyle=$('botVStyle').value;savePrefs();voiceTest();});
+ $('botVoiceTest').addEventListener('click',voiceTest);
  $('botBtn').addEventListener('click',()=>botOpen()?closeBot():openBot());
  $('goalStrip').addEventListener('click',openBot);
  $('botBubble').addEventListener('click',openBot);
@@ -1532,6 +1545,53 @@ $('planList').addEventListener('click',e=>{const b=e.target.closest('button[data
 $('planReset').addEventListener('click',()=>{plan={};planSave();planRender();});
 $('planStrip').addEventListener('click',()=>showTab('Planner'));
 planRender();
+// ---- EDGE Bot: awaaz (text-to-speech) + pyaar wale naam ----
+const PETS=['Janu','Darling','Baby','Shona','God of Trade','Legend'];let petI=-1;
+function lovify(t){
+ if(!botPrefs.pet||/bulaungi/.test(t))return t;
+ const n=nm().replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+ return t.replace(new RegExp('(^|[^A-Za-z0-9_])'+n+'(?: paji)?(?![A-Za-z0-9_])','gi'),(m,pre)=>{let i;do{i=Math.floor(Math.random()*PETS.length);}while(i===petI);petI=i;return pre+PETS[i];});
+}
+const VSTYLE={cute:[1.45,1],soft:[1.25,.88],normal:[1,1],fast:[1.3,1.15]};
+const synth=window.speechSynthesis||null;let voiceOk=false,voicePend=null,voiceObj=null;
+function pickVoice(){
+ if(!synth)return null;const vs=synth.getVoices();if(!vs.length)return voiceObj;
+ if(botPrefs.vname){const f=vs.find(v=>v.name===botPrefs.vname);if(f)return voiceObj=f;}
+ const fem=/female|neerja|heera|swara|kalpana|lekha|veena|priya|aditi|google (hindi|हिन्दी)/i,by=re=>vs.filter(v=>re.test(String(v.lang).replace('_','-'))),c=[...by(/^en-IN/i),...by(/^hi-IN/i),...by(/^en/i)];
+ return voiceObj=c.find(v=>fem.test(v.name))||c[0]||null;
+}
+if(synth&&synth.addEventListener)synth.addEventListener('voiceschanged',()=>{pickVoice();fillVoices();});
+const speakClean=t=>t.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]/gu,' ').replace(/₹\s?([\d,.]+)/g,'$1 rupees').replace(/%/g,' percent').replace(/[→•·—–]/g,', ').replace(/\s+/g,' ').trim();
+function botSpeak(text,imp){
+ if(!synth||!botPrefs.voice||document.hidden)return;
+ if(!voiceOk){voicePend=[text,imp,Date.now()];return;}
+ const t=speakClean(text).slice(0,700);if(!t)return;
+ let wait=0;
+ if(synth.speaking||synth.pending){if(!imp)return;synth.cancel();wait=90;}
+ setTimeout(()=>{
+  const parts=[];(t.match(/[^.!?।\n]+[.!?।]*/g)||[t]).forEach(s=>{const l=parts.length-1;if(l>=0&&parts[l].length+s.length<190)parts[l]+=s;else parts.push(s);});
+  const v=pickVoice(),st=VSTYLE[botPrefs.vstyle]||VSTYLE.cute;
+  parts.forEach(s=>{const u=new SpeechSynthesisUtterance(s.trim());if(v){u.voice=v;u.lang=v.lang;}else u.lang='en-IN';u.pitch=st[0];u.rate=st[1];synth.speak(u);});
+ },wait);
+}
+['pointerdown','keydown','touchstart'].forEach(ev=>window.addEventListener(ev,()=>{if(voiceOk)return;voiceOk=true;if(voicePend){const [t,i,ts]=voicePend;voicePend=null;if(Date.now()-ts<45000)botSpeak(t,i);}},{capture:true,passive:true}));
+function fillVoices(){
+ const sel=$('botVoiceSel');if(!sel||!synth)return;
+ const all=synth.getVoices(),he=all.filter(v=>/^(hi|en)/i.test(v.lang)),vs=(he.length?he:all).slice().sort((a,b)=>(/^(hi|en-IN)/i.test(b.lang)-/^(hi|en-IN)/i.test(a.lang))||a.name.localeCompare(b.name));
+ sel.innerHTML='<option value="">Auto (pyari ladki ki awaaz)</option>'+vs.map(v=>`<option value="${esc(v.name)}">${esc(v.name)} · ${esc(v.lang)}</option>`).join('');
+ sel.value=vs.some(v=>v.name===botPrefs.vname)?botPrefs.vname:'';
+}
+function voiceTest(){
+ if(!synth){toast('Is phone me awaaz support nahi hai');return;}
+ if(!botPrefs.voice){toast('Pehle awaaz On karo 🔊');return;}
+ voiceOk=true;botSpeak(lovify('Hello '+nm()+'! Main aapki awaaz hoon, kaisi lag rahi hai?'),true);
+}
+function voiceUI(){['voiceBtn','voiceBtn2'].forEach(id=>{const b=$(id);b.textContent=botPrefs.voice?'🔊':'🔇';b.classList.toggle('off',!botPrefs.voice);});$('botVoice').value=botPrefs.voice?'1':'0';}
+function setVoice(on){
+ botPrefs.voice=!!on;savePrefs();voiceUI();
+ if(!on){voicePend=null;if(synth)synth.cancel();toast('Awaaz band 🔇');}
+ else{toast('Awaaz on 🔊');botSpeak(lovify('Awaaz on ho gayi '+nm()+'!'),true);}
+}
 load();botInit();
 </script>
 </body></html>
