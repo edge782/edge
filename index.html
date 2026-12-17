@@ -211,6 +211,14 @@ body[data-mood=sleep]{--eL:0;--eR:0;--eC:1;--zz:1;--ht:0}
 .yn button.y.on{background:rgba(34,211,160,.2);color:#6ff0c8;box-shadow:inset 0 0 0 1.5px rgba(34,211,160,.6)}.yn button.n.on{background:rgba(255,107,133,.18);color:#ff9aaa;box-shadow:inset 0 0 0 1.5px rgba(255,107,133,.6)}
 .pchips{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:8px}.pchips b{font-size:10.5px;color:var(--muted);text-transform:uppercase}.pchips i{font-style:normal;font-size:11px;font-weight:750;padding:3px 8px;border-radius:99px;background:rgba(255,255,255,.07);color:var(--muted)}.pchips i.y{background:rgba(34,211,160,.16);color:#6ff0c8}.pchips i.n{background:rgba(255,107,133,.14);color:#ff9aaa}
 .legend{text-align:center;font-size:11px;color:var(--muted);margin-top:3px}
+.pgh{display:flex;justify-content:space-between;align-items:center;margin:16px 0 8px;font-size:13px;font-weight:800;color:var(--gold)}.pgh:first-child{margin-top:0}.pgh small{color:var(--muted);font-weight:700;font-size:11px}
+.pq.bad{border-color:rgba(255,107,133,.45);background:rgba(255,107,133,.06)}.pq b em{font-style:normal;font-size:10px;font-weight:800;color:#2a1c00;background:var(--gold);border-radius:99px;padding:1px 7px;margin-left:7px;white-space:nowrap}
+.pq .phint{display:block;margin-top:5px;font-size:11px;color:var(--muted)}
+.thr{display:flex;align-items:center;gap:8px}.phico{width:34px;height:28px;padding:0;border-radius:9px;background:rgba(245,196,81,.14);border:1px solid rgba(245,196,81,.4);font-size:14px;line-height:1}
+#tradeNote{height:78px;margin-top:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;resize:none}
+.notebox{margin-top:10px}.notebox label{display:flex;justify-content:space-between}.notebox label span{color:#5d7089}
+.tnote{margin-top:9px;padding:9px 11px;border-radius:11px;background:rgba(245,196,81,.07);border:1px solid rgba(245,196,81,.25);font-size:12.5px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.tnote b{display:block;color:var(--gold);font-size:10.5px;letter-spacing:.6px;text-transform:uppercase;margin-bottom:3px}
 .vbtn{flex:none;width:38px;height:38px;padding:0;border-radius:50%;font-size:17px;background:rgba(255,255,255,.09);border:1px solid var(--line)}.vbtn.off{opacity:.55}
 @media(max-height:720px){.vbtn{width:34px;height:34px}}
 </style>
@@ -307,7 +315,8 @@ body[data-mood=sleep]{--eL:0;--eR:0;--eC:1;--zz:1;--ht:0}
     <div class="f"><label>Side</label><select id="manualSide"><option value="P">Profit</option><option value="L">Loss</option></select></div>
    </div>
    <div class="preview"><small class="k">Lots for this trade</small><strong id="lotPreview">—</strong><small id="riskPreview">Enter SL points (ya manual lots) to calculate.</small></div>
-   <button class="strip" id="planStrip" type="button" style="margin:10px 0 0"><span id="planStripTxt">📋 Trade Planner</span><span class="sc mo" id="planStripChip">0/6</span></button>
+   <button class="strip" id="planStrip" type="button" style="margin:10px 0 0"><span id="planStripTxt">📋 Trade Planner</span><span class="sc mo" id="planStripChip">0/12</span></button>
+   <div class="notebox f"><label for="tradeNote">✍️ Trade ka experience <span id="noteCount">0/500</span></label><textarea id="tradeNote" maxlength="500" placeholder="Kyun liya, kaisa laga, kya seekha, mann me kya chal raha tha… (apne shabdon me)"></textarea></div>
    <div class="phrow" id="phRow" hidden><img id="phThumb" alt=""><span>Trade ki photo attach hai</span><button class="danger tiny" id="phRemove" type="button">✕ Hatao</button></div>
    <div class="addrow"><button class="cta" id="addTrade">＋ Add Trade</button><button class="ibtn" id="btnGal" type="button" aria-label="Gallery se photo chuno">🖼</button><button class="ibtn" id="btnCam" type="button" aria-label="Camera se photo kheencho">📷</button></div>
    <input type="file" id="fileGal" accept="image/*" hidden><input type="file" id="fileCam" accept="image/*" capture="environment" hidden>
@@ -330,10 +339,10 @@ body[data-mood=sleep]{--eL:0;--eR:0;--eC:1;--zz:1;--ht:0}
 
   <section class="panel" id="panelPlanner">
    <h2>Trade Planner</h2>
-   <div class="preview"><small class="k">Rules score</small><strong id="planScore">0 / 6 Yes</strong><small id="planVerdict" style="display:block;color:var(--muted);font-size:11px;line-height:1.5"></small></div>
+   <div class="preview"><small class="k">Rules score</small><strong id="planScore">0 / 12 Yes</strong><div class="bar"><i id="planBar"></i></div><small id="planVerdict" style="display:block;color:var(--muted);font-size:11px;line-height:1.5"></small></div>
    <div id="planList" style="margin-top:12px"></div>
    <div class="actions" style="margin-top:0"><button class="secondary tiny" id="planReset" type="button">↺ Planner reset</button></div>
-   <p class="note">Har rule ka jawab Yes ya No me do. Trade add karte waqt ye planner us trade ke saath save ho jata hai (Log me dikhega), phir planner khali ho jata hai.</p>
+   <p class="note">Har rule ka jawab Yes ya No me do. "Zaroori" wale rules me ek bhi No ho to trade mat lo. Trade add karte waqt ye planner us trade ke saath save ho jata hai (Log me dikhega), phir planner khali ho jata hai.</p>
   </section>
 
   <section class="panel" id="panelSettings">
@@ -462,14 +471,14 @@ function render(){
   const el=document.createElement('div');el.className='trade';
   const status=t.result==='SL'?'loss':t.result==='TARGET'?'win':'be';
   const man=t.manualUsd!=null;const label=man?(t.result==='SL'?'LOSS (MANUAL)':t.result==='TARGET'?'PROFIT (MANUAL)':'BREAK EVEN (MANUAL)'):t.result==='SL'?'STOP LOSS':t.result==='TARGET'?'TARGET HIT':'BREAK EVEN';
-  el.innerHTML=`<div class="tradehead"><span class="tradeNo">Trade #${String(i+1).padStart(2,'0')}</span><span class="status ${status}">${label}</span></div>
+  el.innerHTML=`<div class="tradehead"><span class="tradeNo">Trade #${String(i+1).padStart(2,'0')}</span><span class="thr">${t.photo?`<button class="phico" type="button" data-ph="${t.photo}" aria-label="Trade photo dekho">📷</button>`:''}<span class="status ${status}">${label}</span></span></div>
    <div class="tradegrid">
     <div><label>SL Points</label><strong>${t.sl>0?t.sl:'—'}</strong></div>
     <div><label>Lots</label><strong>${t.lots}</strong></div>
     <div><label>Net P/L</label><strong class="${t.pnl>=0?'green':'red'}">${t.pnl>=0?'+':''}${fmt(t.pnl)}</strong></div>
    </div>
    <div class="note" style="margin-top:8px">Gross ${t.gross>=0?'+':''}${fmt(t.gross)}${man?` (manual ${t.manualUsd} USD)`:''} · Fee −${fmt(t.fee)} (${usd(t.feeUsd)} USD)</div>
-   ${t.photo?`<button class="tph" type="button" data-ph="${t.photo}"><small>📷 Photo load ho rahi hai…</small></button>`:''}${plannerChips(t.planner)}
+   ${t.note?`<div class="tnote"><b>✍️ Mera experience</b>${esc(t.note)}</div>`:''}${plannerChips(t.planner)}
    <div class="tradefoot"><span>Capital after trade: <b style="color:var(--text)">${fmt(t.capAfter)}</b></span><button class="danger tiny" data-del="${i}">Delete</button></div>`;
   list.appendChild(el);
  });
@@ -498,15 +507,16 @@ $('addTrade').addEventListener('click',()=>{
  if(man===null&&result==='TARGET'&&!confirm(`Target hit record karein? Estimated profit ${dual(e.actualRisk*e.rr)} (${e.rr}R) − fee ${fmt(e.fee)} hoga.`))return;
  const tr={result,sl:e.sl>0?e.sl:0,lots:e.lots,lotsManual:e.manualLots,actualRisk:e.actualRisk,manualUsd:man,ts:Date.now(),pnl:0,capBefore:0,capAfter:0};
  if(Object.keys(plan).length)tr.planner={...plan};
+ const noteTxt=$('tradeNote').value.trim().slice(0,500);if(noteTxt)tr.note=noteTxt;
  if(phPending){const pid='ph_'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),pd=phPending;tr.photo=pid;phCache.set(pid,pd);phPut(pid,pd).catch(()=>{phCache.delete(pid);const x=trades.find(z=>z.photo===pid);if(x){delete x.photo;save();render();}toast('Photo save nahi ho payi');});}
  trades.push(tr);
- phPending=null;phShow();plan={};planSave();planRender();recalculate();save();$('slPoints').value='';$('manualLots').value='';$('manualAmt').value='';$('manualSide').value='P';$('result').value='SL';syncManual();toast('Trade #'+String(trades.length).padStart(2,'0')+' add ho gaya ✓');afterTrade();
+ phPending=null;phShow();plan={};planSave();planRender();recalculate();save();$('tradeNote').value='';noteSave();$('slPoints').value='';$('manualLots').value='';$('manualAmt').value='';$('manualSide').value='P';$('result').value='SL';syncManual();toast('Trade #'+String(trades.length).padStart(2,'0')+' add ho gaya ✓');afterTrade();
 });
-$('reset').addEventListener('click',()=>{if(!confirm('Reset all settings and trade history?'))return;trades.forEach(t=>t.photo&&phDel(t.photo));plan={};planSave();planRender();phPending=null;phShow();localStorage.removeItem('edgeCapitalPlanner');trades=[];$('startCapital').value=300;$('targetCapital').value=10000;$('risk').value=2;$('rr').value=3;$('fx').value=92.64;$('contract').value=.001;$('feePerLot').value=0.0004363;$('slPoints').value='';$('manualLots').value='';$('manualAmt').value='';$('manualSide').value='P';syncManual();recalculate();botReset();});
+$('reset').addEventListener('click',()=>{if(!confirm('Reset all settings and trade history?'))return;trades.forEach(t=>t.photo&&phDel(t.photo));plan={};planSave();planRender();phPending=null;phShow();localStorage.removeItem('edgeCapitalPlanner');trades=[];$('startCapital').value=300;$('targetCapital').value=10000;$('risk').value=2;$('rr').value=3;$('fx').value=92.64;$('contract').value=.001;$('feePerLot').value=0.0004363;$('slPoints').value='';$('manualLots').value='';$('manualAmt').value='';$('manualSide').value='P';$('tradeNote').value='';noteSave();syncManual();recalculate();botReset();});
 $('clearTrades').addEventListener('click',()=>{if(!confirm('Delete all trade history?'))return;trades.forEach(t=>t.photo&&phDel(t.photo));trades=[];recalculate();save();});
 function buildCsv(){
- const rows=[['Trade No','Result','SL Points','Lots','Manual P/L USD','Gross P/L INR','Fee INR','Net P/L INR','Capital After']];
- trades.forEach((t,i)=>rows.push([i+1,t.result,t.sl>0?t.sl:'',t.lots,t.manualUsd!=null?t.manualUsd:'',t.gross.toFixed(2),t.fee.toFixed(2),t.pnl.toFixed(2),t.capAfter.toFixed(2)]));
+ const rows=[['Trade No','Result','SL Points','Lots','Manual P/L USD','Gross P/L INR','Fee INR','Net P/L INR','Capital After','Experience']];
+ trades.forEach((t,i)=>rows.push([i+1,t.result,t.sl>0?t.sl:'',t.lots,t.manualUsd!=null?t.manualUsd:'',t.gross.toFixed(2),t.fee.toFixed(2),t.pnl.toFixed(2),t.capAfter.toFixed(2),(t.note||'').replace(/\s+/g,' ')]));
  return rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\n');
 }
 function buildJson(){return JSON.stringify(Object.assign({app:'edge-capital-planner',version:1,exportedAt:new Date().toISOString()},snapshot()));}
@@ -561,7 +571,7 @@ $('doRestore').addEventListener('click',()=>{
  if(!confirm('Abhi ka data replace ho jayega. Restore karein?'))return;
  const st=d.settings&&typeof d.settings==='object'?d.settings:{};
  ['startCapital','targetCapital','risk','rr','fx','contract','feePerLot'].forEach(k=>{const el=$(k);if(st[k]==null||!el)return;if(el.tagName==='SELECT'&&![...el.options].some(o=>o.value===String(st[k])))return;el.value=st[k];});
- trades=d.trades.map(t=>({result:t.result,sl:t.sl>0?t.sl:0,lots:Math.floor(t.lots),lotsManual:!!t.lotsManual,actualRisk:t.actualRisk,manualUsd:t.manualUsd==null?null:t.manualUsd,ts:Number.isFinite(t.ts)?t.ts:null,planner:planClean(t.planner),photo:typeof t.photo==='string'?t.photo:undefined,pnl:0,capBefore:0,capAfter:0}));
+ trades=d.trades.map(t=>({result:t.result,sl:t.sl>0?t.sl:0,lots:Math.floor(t.lots),lotsManual:!!t.lotsManual,actualRisk:t.actualRisk,manualUsd:t.manualUsd==null?null:t.manualUsd,ts:Number.isFinite(t.ts)?t.ts:null,planner:planClean(t.planner),note:typeof t.note==='string'&&t.note.trim()?t.note.slice(0,500):undefined,photo:typeof t.photo==='string'?t.photo:undefined,pnl:0,capBefore:0,capAfter:0}));
  recalculate();save();closeRestore();toast('Restore ho gaya ✓ ('+trades.length+' trades)');
 });
 
@@ -984,6 +994,7 @@ function botOnTrade(last){
  }else botSay(pick('be',BE_MSGS).replaceAll('{n}',n).replaceAll('{goal}',ga.goal)+extra,{kind:'info',pri:1});
  const nb=!$('popupModal').hidden;
  setTimeout(()=>botSay(friendMsg(),{kind:tier()>0?'good':'info',bubble:!nb,mood:tier()>=2?'joy':tier()<0?'sad':'wink'}),2600);
+ if(last.note){const v=sentiment(normTxt(last.note));setTimeout(()=>botSay(`✍️ ${n}, tumhara experience padha. `+pick('fb'+v,FBK[v]).replaceAll('{n}',n),{kind:v==='g'?'good':v==='b'?'bad':'info',mood:v==='g'?'joy':v==='b'?'sad':'wink',bubble:!$('popupModal').hidden?false:undefined}),5600);}
  updateBotUI();
 }
 function botWelcome(){
@@ -1522,29 +1533,42 @@ const phDel=id=>{phCache.delete(id);return phTx('readwrite',s=>s.delete(id)).cat
 function phShrink(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);try{const k=Math.min(1,1100/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.max(1,Math.round(im.naturalWidth*k)),h=Math.max(1,Math.round(im.naturalHeight*k)),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);res(c.toDataURL('image/jpeg',.72));}catch(e){rej(e);}};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('img'));};im.src=u;});}
 function phShow(){$('phRow').hidden=!phPending;if(phPending)$('phThumb').src=phPending;}
 async function phPick(inp){const f=inp.files&&inp.files[0];inp.value='';if(!f)return;try{phPending=await phShrink(f);phShow();toast('Photo attach ho gayi ✓');}catch(e){toast('Ye photo load nahi hui');}}
-function phHydrate(root){root.querySelectorAll('[data-ph]').forEach(async b=>{const id=b.dataset.ph;let d=phCache.get(id);if(!d){try{d=await phGet(id);}catch(e){}if(d)phCache.set(id,d);}b.innerHTML=d?`<img src="${d}" alt="Trade photo">`:'<small>📷 Photo is device pe nahi mili</small>';if(d)b.onclick=()=>{$('phBig').src=d;$('phModal').hidden=false;};});}
+function phHydrate(root){root.querySelectorAll('[data-ph]').forEach(b=>{b.onclick=async()=>{const id=b.dataset.ph;let d=phCache.get(id);if(!d){try{d=await phGet(id);}catch(e){}if(d)phCache.set(id,d);}if(!d){toast('Photo is device pe nahi mili');return;}$('phBig').src=d;$('phModal').hidden=false;};});}
 $('btnGal').addEventListener('click',()=>$('fileGal').click());$('btnCam').addEventListener('click',()=>$('fileCam').click());
 $('fileGal').addEventListener('change',e=>phPick(e.target));$('fileCam').addEventListener('change',e=>phPick(e.target));
 $('phRemove').addEventListener('click',()=>{phPending=null;phShow();});
 $('closePh').addEventListener('click',()=>{$('phModal').hidden=true;});$('phModal').addEventListener('click',e=>{if(e.target.id==='phModal')$('phModal').hidden=true;});
 
 const PLAN_KEY='edgePlannerDraft';
-const PLAN_Q=[{k:'trend',s:'Trend',t:'Market trend me hai? (Yes = Trend · No = Sideways)'},{k:'zone',s:'Zone',t:'Kya koi Support ya Resistance zone hai?'},{k:'chan',s:'Channel',t:'Kya market kisi channel ya trendline ko follow kar raha hai?'},{k:'tf',s:'15·5·1',t:'15 min plan → 5 min ready to trade → 1 min execute: ye process follow hua?'},{k:'htf',s:'HTF',t:'Bade time frame pe market meri trade direction ke saath hai?'},{k:'ema',s:'EMA',t:'Entry candle close hui aur EMA cross karke hai?'}];
+const PLAN_G=[['setup','📊 Market Setup'],['risk','🛡 Risk & Discipline']];
+const PLAN_Q=[{k:'trend',g:'setup',s:'Trend',t:'Market trend me hai? (Yes = Trend · No = Sideways)'},{k:'zone',g:'setup',s:'Zone',t:'Kya koi Support ya Resistance zone hai?'},{k:'chan',g:'setup',s:'Channel',t:'Kya market kisi channel ya trendline ko follow kar raha hai?'},{k:'tf',g:'setup',s:'15·5·1',t:'15 min plan → 5 min ready to trade → 1 min execute: ye process follow hua?'},{k:'htf',g:'setup',m:1,s:'HTF',t:'Bade time frame pe market meri trade direction ke saath hai?'},{k:'ema',g:'setup',s:'EMA',t:'Entry candle close hui aur EMA cross karke hai?'},
+{k:'risk',g:'risk',m:1,s:'Risk',t:'Is trade ka risk mere fixed risk se zyada nahi? Lot SL points se nikala hai, andaaze se nahi.'},
+{k:'sl',g:'risk',m:1,s:'SL',t:'SL structure (swing high/low ya zone) ke bahar hai? Wahan hit hua to setup galat hai.'},
+{k:'rr',g:'risk',m:1,s:'R:R',t:'Target tak R:R kam se kam 1:2 hai, aur beech me koi opposite zone nahi?',h:()=>{const r=parseFloat($('rr').value);return r?'App me abhi R:R = 1:'+r+(r<2?' — 1:2 se kam hai ⚠':''):'';}},
+{k:'news',g:'risk',m:1,s:'News',t:'Agle 30–60 min me high-impact news nahi (NFP, CPI, FOMC, Fed speech)? Gold me spread aur spike badh jata hai.'},
+{k:'sess',g:'risk',s:'Session',t:'London ya New York session chal raha hai? (Asian dead hours aur rollover me entry nahi)'},
+{k:'mind',g:'risk',m:1,s:'Mind',t:'Main shaant hoon — revenge ya FOMO nahi? Pichhle SL ke baad ka cooldown poora hua?',h:()=>{try{const c=cooldownLeft();return c>0?'⛔ Cooldown chal raha hai — '+mmss(c)+' baaki':'';}catch(e){return '';}}}];
 let plan={};try{plan=JSON.parse(localStorage.getItem(PLAN_KEY))||{};}catch(e){}
 const planSave=()=>{try{localStorage.setItem(PLAN_KEY,JSON.stringify(plan));}catch(e){}};
 function planClean(p){if(!p||typeof p!=='object')return undefined;const o={};PLAN_Q.forEach(q=>{if(p[q.k]==='Y'||p[q.k]==='N')o[q.k]=p[q.k];});return Object.keys(o).length?o:undefined;}
-function plannerChips(p){if(!p)return '';const y=PLAN_Q.filter(q=>p[q.k]==='Y').length;return `<div class="pchips"><b>Planner ${y}/6</b>${PLAN_Q.map(q=>`<i class="${p[q.k]==='Y'?'y':p[q.k]==='N'?'n':''}">${q.s} ${p[q.k]==='Y'?'✓':p[q.k]==='N'?'✗':'–'}</i>`).join('')}</div>`;}
+function plannerChips(p){if(!p)return '';const a=PLAN_Q.filter(q=>p[q.k]==='Y'||p[q.k]==='N'),y=a.filter(q=>p[q.k]==='Y').length;return `<div class="pchips"><b>Planner ${y}/${a.length}</b>${a.map(q=>`<i class="${p[q.k]==='Y'?'y':'n'}">${q.s} ${p[q.k]==='Y'?'✓':'✗'}</i>`).join('')}</div>`;}
 function planRender(){
- const y=PLAN_Q.filter(q=>plan[q.k]==='Y').length,n=PLAN_Q.filter(q=>plan[q.k]==='N').length,left=6-y-n;
- $('planList').innerHTML=PLAN_Q.map((q,i)=>`<div class="pq"><b>${i+1}. ${q.t}</b><div class="yn"><button type="button" class="y${plan[q.k]==='Y'?' on':''}" data-k="${q.k}" data-v="Y">✅ Yes</button><button type="button" class="n${plan[q.k]==='N'?' on':''}" data-k="${q.k}" data-v="N">❌ No</button></div></div>`).join('');
- $('planScore').textContent=y+' / 6 Yes';$('planScore').style.color=y===6?'var(--green)':n?'var(--red)':'var(--gold)';
- $('planVerdict').textContent=left?left+' rule ka jawab baaki hai':n?n+' rule No hain — setup adhura hai, wait karo':'Sab rules Yes ✓ — setup plan ke mutabik hai';
- $('planStripTxt').textContent=(y+n)?'📋 Trade Planner bhara hai':'📋 Trade Planner abhi khali';$('planStripChip').textContent=y+'/6';$('planStripChip').className='sc '+(y===6?'pk':n?'lo':'mo');
+ const T=PLAN_Q.length,y=PLAN_Q.filter(q=>plan[q.k]==='Y').length,no=PLAN_Q.filter(q=>plan[q.k]==='N'),left=T-y-no.length,bad=no.filter(q=>q.m),names=no.map(q=>q.s).join(', ');
+ const card=q=>{const h=q.h?q.h():'',v=plan[q.k];return `<div class="pq${v==='N'?' bad':''}"><b>${PLAN_Q.indexOf(q)+1}. ${q.t}${q.m?'<em>Zaroori</em>':''}</b>${h?`<span class="phint">${h}</span>`:''}<div class="yn"><button type="button" class="y${v==='Y'?' on':''}" data-k="${q.k}" data-v="Y">✅ Yes</button><button type="button" class="n${v==='N'?' on':''}" data-k="${q.k}" data-v="N">❌ No</button></div></div>`;};
+ $('planList').innerHTML=PLAN_G.map(([g,gn])=>{const qs=PLAN_Q.filter(q=>q.g===g);return `<div class="pgh"><span>${gn}</span><small>${qs.filter(q=>plan[q.k]==='Y').length}/${qs.length} Yes</small></div>`+qs.map(card).join('');}).join('');
+ $('planScore').textContent=y+' / '+T+' Yes';$('planScore').style.color=bad.length?'var(--red)':y===T?'var(--green)':'var(--gold)';$('planBar').style.width=Math.round(y/T*100)+'%';
+ $('planVerdict').textContent=bad.length?'⛔ Trade mat lo — zaroori rule No: '+bad.map(q=>q.s).join(', '):left?left+' rule ka jawab baaki hai':y===T?'A+ setup ✓ — sab rules Yes, plan ke mutabik':y>=T-2?'B setup — le sakte ho, par dhyan se (No: '+names+')':'Adhura setup — wait karo (No: '+names+')';
+ $('planStripTxt').textContent=(y+no.length)?'📋 Trade Planner bhara hai':'📋 Trade Planner abhi khali';$('planStripChip').textContent=y+'/'+T;$('planStripChip').className='sc '+(y===T?'pk':bad.length?'lo':'mo');
 }
 $('planList').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k,v=b.dataset.v;if(plan[k]===v)delete plan[k];else plan[k]=v;planSave();planRender();});
 $('planReset').addEventListener('click',()=>{plan={};planSave();planRender();});
 $('planStrip').addEventListener('click',()=>showTab('Planner'));
-planRender();
+planRender();document.querySelectorAll('[data-tab="Planner"]').forEach(b=>b.addEventListener('click',planRender));
+// experience note: draft auto-save + character counter
+const NOTE_KEY='edgeNoteDraft';
+function noteSave(){try{localStorage.setItem(NOTE_KEY,$('tradeNote').value);}catch(e){}$('noteCount').textContent=$('tradeNote').value.length+'/500';}
+try{$('tradeNote').value=(localStorage.getItem(NOTE_KEY)||'').slice(0,500);}catch(e){}
+$('tradeNote').addEventListener('input',noteSave);noteSave();
 // ---- EDGE Bot: awaaz (text-to-speech) + pyaar wale naam ----
 const PETS=['Janu','Darling','Baby','Shona','God of Trade','Legend'];let petI=-1;
 function lovify(t){
@@ -1552,16 +1576,24 @@ function lovify(t){
  const n=nm().replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
  return t.replace(new RegExp('(^|[^A-Za-z0-9_])'+n+'(?: paji)?(?![A-Za-z0-9_])','gi'),(m,pre)=>{let i;do{i=Math.floor(Math.random()*PETS.length);}while(i===petI);petI=i;return pre+PETS[i];});
 }
-const VSTYLE={cute:[1.45,1],soft:[1.25,.88],normal:[1,1],fast:[1.3,1.15]};
+// pitch bahut zyada badhane se awaaz chipmunk/robotic lagti hai — isliye halka pitch + natural speed
+const VSTYLE={cute:[1.1,.98],soft:[1.04,.9],normal:[1,1],fast:[1.08,1.12]};
 const synth=window.speechSynthesis||null;let voiceOk=false,voicePend=null,voiceObj=null;
 function pickVoice(){
  if(!synth)return null;const vs=synth.getVoices();if(!vs.length)return voiceObj;
  if(botPrefs.vname){const f=vs.find(v=>v.name===botPrefs.vname);if(f)return voiceObj=f;}
- const fem=/female|neerja|heera|swara|kalpana|lekha|veena|priya|aditi|google (hindi|हिन्दी)/i,by=re=>vs.filter(v=>re.test(String(v.lang).replace('_','-'))),c=[...by(/^en-IN/i),...by(/^hi-IN/i),...by(/^en/i)];
- return voiceObj=c.find(v=>fem.test(v.name))||c[0]||null;
+ // best -> kam best: neural/natural female (en-IN, hi-IN) > normal female (en-IN, hi-IN) > koi bhi en-IN/hi-IN > baaki english female
+ const fem=/female|neerja|swara|heera|kalpana|lekha|veena|priya|aditi|ananya|google (hindi|हिन्दी)|samantha|karen|tessa|zira|aria|jenny/i,male=/\bmale\b|rishi|hemant|ravi|prabhat|madhur|kajal-?m/i,nat=/natural|neural|online|enhanced|premium/i,
+  by=re=>vs.filter(v=>re.test(String(v.lang).replace('_','-'))),
+  ind=[...by(/^en-IN/i),...by(/^hi-IN/i)],all=[...ind,...by(/^en/i)],ok=v=>fem.test(v.name)&&!male.test(v.name);
+ return voiceObj=ind.find(v=>ok(v)&&nat.test(v.name))||all.find(v=>ok(v)&&nat.test(v.name))||ind.find(ok)||all.find(ok)||ind.find(v=>!male.test(v.name))||all[0]||null;
 }
 if(synth&&synth.addEventListener)synth.addEventListener('voiceschanged',()=>{pickVoice();fillVoices();});
-const speakClean=t=>t.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]/gu,' ').replace(/₹\s?([\d,.]+)/g,'$1 rupees').replace(/%/g,' percent').replace(/[→•·—–]/g,', ').replace(/\s+/g,' ').trim();
+// bolne se pehle text ko "bolne layak" banao: short forms expand, symbols hatao, comma se natural pause
+const speakClean=t=>t.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]/gu,' ')
+ .replace(/\bA\+/g,'A plus').replace(/\bR:R\b/gi,'risk reward').replace(/\b1:(\d)\b/g,'one is to $1').replace(/\bP\/?L\b|\bPnL\b/gi,'profit loss')
+ .replace(/\bSLs?\b/g,'stop loss').replace(/\bBE\b/g,'break even').replace(/\bFOMO\b/g,'fomo').replace(/\bUSD\b/g,'dollar').replace(/\bPM\b/g,'P M').replace(/\bAM\b/g,'A M')
+ .replace(/₹\s?([\d,.]+)/g,'$1 rupees').replace(/(\d)%/g,'$1 percent').replace(/%/g,' percent').replace(/[→•·—–:]/g,', ').replace(/([.!?])\s*(?=\S)/g,'$1 ').replace(/\s+/g,' ').trim();
 function botSpeak(text,imp){
  if(!synth||!botPrefs.voice||document.hidden)return;
  if(!voiceOk){voicePend=[text,imp,Date.now()];return;}
@@ -1571,7 +1603,8 @@ function botSpeak(text,imp){
  setTimeout(()=>{
   const parts=[];(t.match(/[^.!?।\n]+[.!?।]*/g)||[t]).forEach(s=>{const l=parts.length-1;if(l>=0&&parts[l].length+s.length<190)parts[l]+=s;else parts.push(s);});
   const v=pickVoice(),st=VSTYLE[botPrefs.vstyle]||VSTYLE.cute;
-  parts.forEach(s=>{const u=new SpeechSynthesisUtterance(s.trim());if(v){u.voice=v;u.lang=v.lang;}else u.lang='en-IN';u.pitch=st[0];u.rate=st[1];synth.speak(u);});
+  // har sentence thoda alag pitch/speed pe — insaan jaisi natural uthaan-giraavat, robotic sapaat awaaz nahi
+  parts.forEach(s=>{const u=new SpeechSynthesisUtterance(s.trim());if(v){u.voice=v;u.lang=v.lang;}else u.lang='en-IN';u.pitch=Math.max(.5,st[0]+(Math.random()-.5)*.08);u.rate=Math.max(.6,st[1]+(Math.random()-.5)*.06);synth.speak(u);});
  },wait);
 }
 ['pointerdown','keydown','touchstart'].forEach(ev=>window.addEventListener(ev,()=>{if(voiceOk)return;voiceOk=true;if(voicePend){const [t,i,ts]=voicePend;voicePend=null;if(Date.now()-ts<45000)botSpeak(t,i);}},{capture:true,passive:true}));
